@@ -118,7 +118,7 @@ const RADIO10=[null,{n:'Lagerfeuer-Folk',f:'music/radio1.mp3'},{n:'Rost-Rock',f:
 function radioToggle10(x,y){ const f=G.w.feat; f.radio10=f.radio10||{}; const k=x+','+y; const n=((f.radio10[k]||0)+1)%5; f.radio10[k]=n; sfx('click'); msg(n?`Radio: Sender ${n} – „${RADIO10[n].n}“`:'Radio aus.','#e6ce9a'); V10.radioChk=0; }
 V10.radioA=null; V10.radioOn=0;
 function radioTick10(dt){ V10.radioChk=(V10.radioChk||0)-dt; if(V10.radioChk>0) return; V10.radioChk=0.4; const f=G.w&&G.w.feat; const P=G.player; let best=null, bd=1e9;
-  if(f&&f.radio10&&P&&G.state==='play'){ for(const k in f.radio10){ const n=f.radio10[k]; if(!n) continue; const [x,y]=k.split(',').map(Number); if(tget(x,y)!==152){ delete f.radio10[k]; continue; } const d=Math.hypot(x*T-P.x,y*T-P.y)/T; if(d<bd){ bd=d; best={n,d}; } } }
+  if(f&&f.radio10&&P&&G.state==='play'){ for(const k in f.radio10){ const n=f.radio10[k]; if(!n) continue; const [x,y]=k.split(',').map(Number); if(tget(x,y)!==152&&tget(x,y)!==177){ delete f.radio10[k]; continue; } const d=Math.hypot(x*T-P.x,y*T-P.y)/T; if(d<bd){ bd=d; best={n,d}; } } }
   const on=best&&best.d<32; const A=V10.radioA||(V10.radioA=Object.assign(new Audio(),{loop:true,preload:'auto'}));
   if(on){ const src=RADIO10[best.n].f; if(!A.src.endsWith(src)){ A.src=src; A.currentTime=0; } const vol=Math.max(0,Math.min(1,(SND.vol&&SND.vol.mus!=null?SND.vol.mus:0.5)*0.9*(1-Math.max(0,best.d-6)/26))); A.volume=vol; if(A.paused) A.play().catch(()=>{}); if(!V10.radioOn){ V10.radioOn=1; musicDuck10(true); } }
   else if(V10.radioOn){ V10.radioOn=0; A.pause(); musicDuck10(false); } }
