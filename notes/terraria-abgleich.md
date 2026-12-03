@@ -384,3 +384,20 @@ Reihenfolge: **Das Wachauge** → **Klärschlamm-König** (+ Schlammregen) → K
 - Himmel-Bereich (Sky-Ebene) mit leicht grünlichen Wolken (Atomwolken-Stimmung).
 - Erster richtiger Boss: Homage an den Toxic-Avenger-Splatterfilm der 80er, Arbeitstitel „The Toxic Avendture“ (eigener Name im Spiel, kein Original-Name). Pete besorgt ein Pixel-Vorlagenbild per Image-to-Prompt – auf sein Bild warten, nicht vorher selbst entwerfen.
 - Weitere Bosse: thematisch passend als Anlehnung an andere Survival-Games und Filme – mit Pete gemeinsam festlegen, nicht eigenmächtig finalisieren.
+
+## Stand nach 0.8 „Funkenzeit“ (2026-12-03)
+
+**Erledigt (www/js/v08.js):**
+- Etappe 0: v08.js eingebunden, Test-Skript tv8.js (Screenshots shots/v08/).
+- Fix Kampfmusik: Tiere lösen keine Kampfmusik mehr aus (nur feindliche Gegner/Bosse).
+- Bossnacht: Während eines Bosskampfs bleibt es Nacht (Uhr hält bei ca. 03:54), erst nach dem Sieg läuft der Morgen weiter. TV-Zombie erscheint nur nachts.
+- Blutmond: war bereits fest alle 7 Tage (Tag 7, 14, …). Tag 05–20 Uhr (≈5 min) ist länger als Nacht 20–05 Uhr (≈3 min) – unverändert gelassen.
+- TV-Zombie-Beute: Fernbedienung = reine Fernkampfwaffe (Radiowellen-Optik, Akku-Munition). Neu: Hochspannungsspule → Starkstrom-Generator (1 Benzin = 1 Tag, Tank 6, Stromradius 16). TV-Kopf aufstellbar, mit Strom einschaltbar, lockt Zombies an (Köder) und weckt schlafende.
+- Etappe 1 Kampfgefühl: ±15 % Schadensstreuung, Rückstoß-Resistenz je Gegner, schwache Treffer schieben weniger, Krit ×1,4 Rückstoß, Bosse immun, 1-Schaden-Treffer nur halbe Schutzzeit, grüne Heilzahlen.
+- Etappe 2 Magie: Funkenenergie (Start 20, Sterne-Anzeige, Regeneration nach Original-Formel), Kometenschauer-Nächte mit Kometenstaub (verglüht im Morgengrauen), Kometenkern (+20 bis 200), Funkenperlen, Leuchtbrause + Strahlenkater, 5 Zauberstäbe (Funkenstab, Sporenzepter, Frostspule, Strahlrohr, Kometenrute), Strahlenlabor (nur mit Generator-Strom), 3 Intellekt-Perks.
+- Etappe 3 entfällt laut Pete (Hippie/Schwester-Stil bleibt Maßstab für alle Gegner).
+- Etappe 4: 3 Zubehör-Slots, Set-Boni (Funken-Set, Strahlenschutz-Set), 4 Magie-Zubehöre (Kupferspulen-Armband, Funkenring, Aluhut, Sternenumhang), Buff-Leiste (antippen = Erklärung).
+- Himmel: grünliche Wolken, ferne Atompilz-Silhouetten, grüner Horizont-Dunst.
+- Musik: 3 neue prozedurale Biom-Songs (Wüste, Schnee, Ruinen = Stadt/Verbrannt/Ödland), ohne ElevenLabs-Credits.
+
+**Offen / nächste Blöcke:** „The Toxic Avendture“ (wartet auf Petes Pixel-Vorlage), Verschwörungs-Lore (Notizen, NPC-Sprüche, Funde), Lava/Unterwelt, Fischen, Invasionen, NPC-Häuser, Präfixe, Beschwörer, zweite Weltphase, Etappen 5–11.

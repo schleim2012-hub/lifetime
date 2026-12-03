@@ -326,3 +326,4 @@ $('tver').textContent='Version 0.8 · Funkenzeit';
 const _musicStep8=musicStep; musicStep=function(M,s,t,d){ const m=SND.mode; if(m==='wueste'||m==='schnee'||m==='ruinen') return; return _musicStep8(M,s,t,d); };
 // Blutmond-Wellenbalken überdeckte die Blutmond-Anzeige rechts → mittig über die Bossleiste
 (function(){ const st=document.createElement('style'); st.textContent='#wavebar{right:auto!important;left:50%;transform:translateX(-50%);bottom:64px!important;text-align:center!important;width:220px!important}'; document.head.appendChild(st); })();
+Object.assign(PERK_IC,{funkenkunde:'funkenstab',kaltesblut:'frostspule',antennenkopf:'aluhut'});
