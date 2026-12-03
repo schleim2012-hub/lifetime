@@ -1,0 +1,10 @@
+Musik austauschen (Lifetime)
+============================
+1. Datei (MP3 oder OGG/Opus) in diesen Ordner legen (www/music/ oder www/music/suno/).
+   Suno-Rohdateien am besten vorher aufbereiten: in /workspace/lifetime/music-suno/ ablegen,
+   in art-src/v12/suno_encode.py eintragen und ausführen -> Lautheit -18 LUFS, Opus 80 kbps, kleine Dateien.
+2. In www/music/playlist.js den Dateinamen bei der passenden Stimmung eintragen:
+   titel, tag, nacht | wald, wueste, schnee, ruinen (Biome tagsüber) | hoehle, glut, wolken | kampf, boss, blut
+   oder als Radio-Sender. Mehrere Dateien pro Stimmung sind erlaubt – sie wechseln sich ab.
+3. Fertig. Fehlt eine Datei, spielt das Spiel einfach die eingebaute Musik.
+Hinweis: Titel/Tag/Nacht laufen noch mit der alten Musik, bis die Suno-Tracks dafür da sind.

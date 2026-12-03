@@ -30,8 +30,9 @@ function newGame(){ const seed=(Math.random()*1e9)|0; G.w=genWorld(seed); initSk
   // Startausrüstung
   const P=G.player; P.inv[0]={id:'flasche',n:1}; P.inv[1]={id:'beeren',n:3}; P.inv[2]={id:'fackel',n:3}; P.sel=3;
   startPlay(); G.cam.x=P.x-G.VW/2; G.cam.y=P.y-G.VH/2;
+  if(typeof introBox12==='function') setTimeout(introBox12,900); else {
   setTimeout(()=>{ msg('Du lebst! Plündere das Wrack (✋ an den Kisten).','#ffcc80'); },800);
-  setTimeout(()=>{ msg('Dann: Bäume fällen mit ⚒ und im 🎒 Werkzeug herstellen.','#ffcc80'); },6000);
+  setTimeout(()=>{ msg('Dann: Bäume fällen mit ⚒ und im 🎒 Werkzeug herstellen.','#ffcc80'); },6000); }
 }
 function startPlay(){ G.state='play'; G.paused=false; $('title').classList.add('hide'); $('hud').classList.remove('hide'); UI.refreshHot(); audioInit(); }
 function toTitle(){ G.state='title'; $('title').classList.remove('hide'); $('hud').classList.add('hide'); $('t-cont').classList.toggle('hide',!hasSave()); musicMode('titel'); setupTitleWorld(); }

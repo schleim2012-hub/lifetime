@@ -84,13 +84,20 @@ function tierAt(tx,ty){ const f=G.w.feat; const ref=f&&f.wreck?f.wreck.x+7:G.w.W
 const TIER_POOLS={
  surf:[['schlurfer','schlurfer','kriecher'],['schlurfer','kriecher','schwester','bauarbeiter','hund','geier'],['schlurfer','schwester','bauarbeiter','hund','geier','brandmeister','springer','clown','bulle'],['brandmeister','springer','clown','bulle','fettsack','soldat','kreischerin','rammbock','kotzer','spinne'],['fettsack','soldat','kreischerin','rammbock','kotzer','springer','spinne','bulle']],
  under:[['kriecher','schlurfer'],['kriecher','schlurfer','bauarbeiter','spinne'],['kriecher','spinne','bauarbeiter','springer','kotzer'],['spinne','springer','kotzer','fettsack','kreischerin'],['spinne','kotzer','fettsack','kreischerin','rammbock','springer']]};
-function spawnPool(tier,under,inCity){ const P=under?TIER_POOLS.under:TIER_POOLS.surf; let pool=P[Math.min(P.length-1,tier)].slice(); if(inCity) pool=pool.filter(t=>!MOBS[t].fly||Math.random()<0.5); return pool; }
+// 1.2: je Biom passende Gegner (zusätzlich zur Stufen-Liste, ab Stufe minT)
+const BIOME_POOLS12={ wald:[['schlurfer',0],['hund',1],['hinterwaeldler',1],['saegesepp',3]], kiefer:[['schlurfer',0],['hund',0],['hinterwaeldler',1],['schlaeger',2],['saegesepp',2]],
+ wueste:[['kannibale',1],['geier',0],['spinne',2],['schlurfer',0],['kannibale',2]], oedland:[['kannibale',1],['geier',0],['soldat',2],['rammbock',3],['kannibale',2]],
+ verbrannt:[['brandmeister',0],['kotzer',1],['fettsack',2],['kreischerin',2]], stadt:[['bulle',0],['schwester',0],['bauarbeiter',0],['clown',1],['springer',1],['kreischerin',2],['brandmeister',1]],
+ schnee:[['schlurfer',0],['soldat',1],['hund',0],['kreischerin',2]] };
+function spawnPool(tier,under,inCity,sx){ const P=under?TIER_POOLS.under:TIER_POOLS.surf; let pool=P[Math.min(P.length-1,tier)].slice();
+  if(!under&&sx!=null&&typeof biomeAt==='function'){ const B=BIOME_POOLS12[biomeAt(sx)]; if(B) for(const [t,minT] of B) if(tier>=minT&&MOBS[t]){ pool.push(t,t); } }
+  if(inCity) pool=pool.filter(t=>!MOBS[t].fly||Math.random()<0.5); return pool; }
 function spawnZombieNear(under,inCity,bm){ const P=G.player; const tx=Math.floor(P.x/T), ty=Math.floor(P.y/T);
   for(let tries=0;tries<8;tries++){ const sx=tx+(Math.random()<0.5?-1:1)*(28+Math.random()*16|0); if(sx<5||sx>G.w.W-5) continue; let sy;
     if(under){ sy=ty+(Math.random()*20-10|0); let ok=false; for(let k=0;k<15;k++){ if(!solidAt(sx,sy)&&!solidAt(sx,sy-1)&&!solidAt(sx,sy-2)&&solidAt(sx,sy+1)&&tget(sx,sy)!==5){ ok=true; break;} sy++; } if(!ok) continue; }
     else { sy=surfaceY(sx)-1; if(tget(sx,sy+1)===5) continue; }
     let tier=tierAt(sx,sy); if(isNight()) tier++; if(bm) tier+=2; if(inCity) tier=Math.max(tier,2); tier=Math.min(6,tier);
-    const pool=spawnPool(tier,under,inCity);
+    const pool=spawnPool(tier,under,inCity,sx);
     const t=pool[Math.random()*pool.length|0]; const rad=!!MOBS[t].glow||(tier>=3&&Math.random()<Math.min(0.4,(tier-2)*0.08+(bm?0.1:0)));
     const e=makeMob(t,sx,MOBS[t].fly?sy-6:sy,{rad,spawned:true,tier}); const k=1+0.18*Math.max(0,tier-1); e.hp*=k; e.maxhp=e.hp; e.dmgMul=1+0.12*Math.max(0,tier-1); G.ents.push(e); return e; }
   return null; }
