@@ -25,7 +25,7 @@ const _eat8=eat; eat=function(id){ const P=G.player; const d=ITEMS[id]; if(d&&d.
 // ======================= 2) Bossnacht, Blutmond, Tageslänge =======================
 // Tag 05–20 Uhr (15 h ≈ 5 min), Nacht 20–05 Uhr (9 h ≈ 3 min). Während eines Bosskampfs bleibt es Nacht.
 const _updateTime8=updateTime; updateTime=function(dt){ const b=G.boss; const fight=b&&!b.dead&&G.state==='play'; const wasNight=isNight(); const t0=G.time;
-  _updateTime8(dt); if(fight&&wasNight){ const h=hour(); if(h>=4.3&&h<12){ G.time=t0; if(!V08.bossNight){ V08.bossNight=true; msg('Der Morgen muss warten – solange der Boss lebt, bleibt es Nacht.','#b39ddb'); } } } else V08.bossNight=false; };
+  _updateTime8(dt); if(fight&&wasNight){ const h=hour(); if(h>=3.9&&h<12){ G.time=Math.min(t0,0.9125); if(!V08.bossNight){ V08.bossNight=true; msg('Der Morgen muss warten – solange der Boss lebt, bleibt es Nacht.','#b39ddb'); } } } else V08.bossNight=false; };
 // TV-Zombie erscheint nur nachts (dann bleibt es auch Nacht, bis er abgeschaltet ist)
 const _bossTrigger8=bossTrigger7; bossTrigger7=function(dt){ const f=G.flags; if(f&&f.tvGenAt!=null&&!f.boss_tvzombie&&!isNight()){ const nowD=G.day+G.time; const due=f.tvRetry!=null?f.tvRetry:f.tvGenAt+2; if(nowD>=due) return; } return _bossTrigger8(dt); };
 
@@ -324,3 +324,5 @@ const _renderAfter8=renderAfter5; renderAfter5=function(){ _renderAfter8(); if(G
 $('tver').textContent='Version 0.8 · Funkenzeit';
 // Biom-Songs laufen ohne prozedurale Zusatzspur
 const _musicStep8=musicStep; musicStep=function(M,s,t,d){ const m=SND.mode; if(m==='wueste'||m==='schnee'||m==='ruinen') return; return _musicStep8(M,s,t,d); };
+// Blutmond-Wellenbalken überdeckte die Blutmond-Anzeige rechts → mittig über die Bossleiste
+(function(){ const st=document.createElement('style'); st.textContent='#wavebar{right:auto!important;left:50%;transform:translateX(-50%);bottom:64px!important;text-align:center!important;width:220px!important}'; document.head.appendChild(st); })();
