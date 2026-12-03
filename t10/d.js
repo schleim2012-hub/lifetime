@@ -1,0 +1,2 @@
+module.exports=async()=>{ await startGame(); const x=await flatX(); await go(x); await p.waitForTimeout(800);
+ const r=await ev(()=>{ const out=[]; for(let sy=70;sy<=95;sy+=4){ const ty=Math.floor((G.cam.y+sy)/T); let row=''; for(let sx=0;sx<200;sx+=8){ const tx=Math.floor((G.cam.x+sx)/T); row+=tget(tx,ty)+','; } out.push(sy+' ty'+ty+': '+row); } out.push('cam '+G.cam.x+','+G.cam.y+' VW '+G.VW); return out.join('\n'); }); console.log(r); await shot('probe_d',0); };

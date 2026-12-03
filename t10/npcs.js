@@ -1,0 +1,4 @@
+module.exports=async()=>{ await startGame(); const x=await ev(()=>{ for(let x=60;x<G.w.W-60;x++){ if(biomeAt(x)!=='wald') continue; const s0=surfaceY(x); let ok=true; for(let k=-14;k<=14;k++){ if(surfaceY(x+k)!==s0) { ok=false; break; } } if(ok) return x; } return null; }); await go(x); await p.waitForTimeout(600);
+ await ev(()=>{ const P=G.player; const cx=Math.floor((P.x+P.w/2)/T); const s=surfaceY(cx); for(let xx=cx-14;xx<=cx+14;xx++){ for(let y=s-20;y<s;y++) G.w.tiles[y*G.w.W+xx]=0; delete G.w.feat.tree10[xx]; updSky(xx); }
+  G.ents=G.ents.filter(e=>e.kind!=='npc'); const L=['kalle','gerda','brems','mecki','uschi','willi','funker','rudi','doris']; L.forEach((n,i)=>{ const e=makeNPC(n,cx-11+i*2+(i>=5?3:0),s-1); e.mode='stay'; e.home={x:e.x/T|0,y:s-1}; e.dir=i<5?1:-1; G.ents.push(e); }); P.x=(cx+1)*T; G.time=0.35; });
+ await p.waitForTimeout(1200); await ev(()=>{ G.paused=true; for(const e of G.ents){ e.vx=0; } render(); }); await shot('npcs_neu',0); };

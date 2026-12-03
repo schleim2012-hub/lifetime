@@ -14,3 +14,8 @@ art-src/v09/*.jpg
 art-src/v09/*.png
 art-src/v09/out/
 __pycache__/
+
+# 1.0: generierte Quellbilder & Recherche
+art-src/v10/*.jpg
+art-src/v10/out/
+research10/

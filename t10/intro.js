@@ -1,0 +1,7 @@
+module.exports=async()=>{ await ev(()=>{ const s=charStore9(); s.slots.push({id:'t1',name:'Pete',lvl:1}); s.sel='t1'; charSave9(s); }); await ev(()=>document.getElementById('t-new').click()); await p.waitForTimeout(800);
+ console.log(await ev(()=>[...document.querySelectorAll('#charmodal button')].map(b=>(b.id||'')+':'+b.textContent.trim().slice(0,20)).join(' | ')));
+ await ev(()=>{ const bs=[...document.querySelectorAll('#charmodal button')]; const b=bs.find(b=>/Los|Start|Spielen|Weiter/i.test(b.textContent))||bs[bs.length-1]; b.click(); }); await p.waitForTimeout(800);
+ console.log(await ev(()=>[...document.querySelectorAll('#charmodal button')].map(b=>(b.id||'')+':'+b.textContent.trim().slice(0,20)).join(' | ')+' state '+G.state+' vis '+[...document.querySelectorAll('body > div')].filter(d=>!d.classList.contains('hide')&&d.offsetWidth).map(d=>d.id).join(',')));
+ await ev(()=>{ const bs=[...document.querySelectorAll('#charmodal button')]; const b=bs.find(b=>/Los|Start|Spielen|Weiter|Fertig/i.test(b.textContent)); if(b) b.click(); }); await p.waitForTimeout(1500);
+ console.log(await ev(()=>{ const v=document.querySelector('#intro9 video'); return v?('src='+v.currentSrc+' t='+v.currentTime.toFixed(2)+' paused='+v.paused+' err='+(v.error&&v.error.code)+' rs='+v.readyState):'no video '+G.state; })); await p.waitForTimeout(2500);
+ console.log(await ev(()=>{ const v=document.querySelector('#intro9 video'); return v?('t='+v.currentTime.toFixed(2)+' paused='+v.paused):'no video '+G.state; })); await shot('intro_video',0); };
