@@ -9,3 +9,8 @@ art-src/out/
 art-src/pete/*/*.jpg
 art-src/pete/*/*.png
 art-src/pete/out/
+art-src/pete_0912/
+art-src/v09/*.jpg
+art-src/v09/*.png
+art-src/v09/out/
+__pycache__/
