@@ -7,6 +7,7 @@ SDK=/workspace/android/sdk; BT=$SDK/build-tools/34.0.0; AJ=$SDK/platforms/androi
 export JAVA_HOME=/workspace/android/jdk; export PATH=$JAVA_HOME/bin:$PATH
 rm -rf build; mkdir -p build/classes build/dex build/gen build/assets
 cp -a ../www build/assets/www
+rm -f build/assets/www/Lifetime.apk build/assets/www/media/intro10.mp4  # nur in der Build-Kopie: alte APK/altes Intro nicht einpacken
 sed -e "s/android:versionCode=\"[0-9]*\"/android:versionCode=\"$VC\"/" -e "s/android:versionName=\"[^\"]*\"/android:versionName=\"$VN\"/" src/AndroidManifest.xml > build/AndroidManifest.xml
 $BT/aapt2 compile --dir src/res -o build/res.zip
 $BT/aapt2 link -o build/base.apk -I $AJ --manifest build/AndroidManifest.xml -A build/assets --java build/gen build/res.zip --min-sdk-version 24 --target-sdk-version 34

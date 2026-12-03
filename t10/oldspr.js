@@ -1,0 +1,4 @@
+const fs=require('fs');
+module.exports=async()=>{ await startGame(); const L=process.env.LINE.split(',');
+ const r=await ev((L)=>{ const out={}; const old=ctx; for(const t of L){ const c=document.createElement('canvas'); c.width=96; c.height=96; const g=c.getContext('2d'); g.imageSmoothingEnabled=false; ctx=g; const e=makeMob(t,0,0); e.sleep=false; e.dir=1; e.x=48-e.w/2; e.y=88-e.h; e.hurtT=0; try{ drawEnt(e,0,0); }catch(err){} ctx=old; const b=document.createElement('canvas'); b.width=384; b.height=384; const bg=b.getContext('2d'); bg.imageSmoothingEnabled=false; bg.fillStyle='#fff'; bg.fillRect(0,0,384,384); bg.drawImage(c,0,0,384,384); out[t]=b.toDataURL(); } return out; },L);
+ for(const t in r) fs.writeFileSync('/workspace/lifetime/art-src/v11/old/'+t+'.png',Buffer.from(r[t].split(',')[1],'base64')); };

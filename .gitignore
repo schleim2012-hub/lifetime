@@ -19,3 +19,10 @@ __pycache__/
 art-src/v10/*.jpg
 art-src/v10/out/
 research10/
+
+# 1.1: generierte Quellbilder
+art-src/v11/*.jpg
+art-src/v11/out/
+art-src/v11/old/
+art-src/v11/new/
+art-src/v11/sound/*.wav

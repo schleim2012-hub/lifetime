@@ -1,0 +1,1 @@
+module.exports=async()=>{ await startGame(); console.log(await ev(()=>['heft_koch111','heft_schrauber1','beutel11','pilzpfanne11','solarlampe11','kricketschlaeger11','serum11'].map(i=>i+':'+String(GFX.iconURL[i]).slice(0,30)+':'+(ITEMS[i]&&ITEMS[i].type)).join('\n'))); };

@@ -1,0 +1,1 @@
+module.exports=async()=>{ console.log(await ev(()=>{ const m=Object.keys(MOBS).filter(k=>!A9MAP[k]); const n=Object.keys(NPCS).filter(k=>!A9MAP[k]); return 'MOBS ohne A9: '+m.map(k=>k+(MOBS[k].boss?'(B)':'')).join(',')+'\nNPCS ohne A9: '+n.join(',')+'\nA9MAP: '+Object.keys(A9MAP).join(','); })); };
