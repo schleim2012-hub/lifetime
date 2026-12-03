@@ -132,12 +132,18 @@ drawBackground=function(){
 };
 // ---- Welt ----
 function exposedMask(x,y){ const s=(a,b)=>{ const t=tget(a,b); const d=TILES[t]; return d&&d.s&&!d.glass&&!d.plat&&t!==19&&t!==20; }; return (s(x,y-1)?0:1)|(s(x+1,y)?0:2)|(s(x,y+1)?0:4)|(s(x-1,y)?0:8); }
+// 1.1.1: Höhlenwand nur unter echter Erd-/Felsdecke (mind. 4 feste Kacheln darüber).
+// Vorher reichte „3 Kacheln unter der ersten festen Kachel“ – unter einem Hausdach (1 Kachel) wurde dadurch in den
+// unteren Reihen jedes Hauses dunkle Höhlenwand gemalt, sobald dort eine Hintergrundwand fehlte (schwarzer Fleck).
+const CAVEY={f:-1,m:new Map()};
+function caveY(x){ const w=G.w; if(CAVEY.f!==G.clock){ CAVEY.f=G.clock; CAVEY.m.clear(); } let v=CAVEY.m.get(x); if(v!==undefined) return v;
+  let y=w.sky[x], n=0; const H=w.H; while(y<H&&y<w.sky[x]+80){ if(opaque(w.tiles[y*w.W+x])&&++n>=4) break; y++; } v=Math.max(y,w.sky[x]+3); CAVEY.m.set(x,v); return v; }
 drawWorld=function(){
   const cam=G.cam, w=G.w; const x0=Math.floor(cam.x/T)-1, y0=Math.floor(cam.y/T)-1, x1=x0+Math.ceil(G.VW/T)+2, y1=y0+Math.ceil(G.VH/T)+2;
   const ox=-Math.round(cam.x), oy=-Math.round(cam.y);
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){ const b=bget(x,y); const sx=x*T+ox, sy=y*T+oy;
     if(b&&GFX.walls[b]) ctx.drawImage(GFX.walls[b],sx,sy);
-    else if(x>=0&&x<w.W&&y>w.sky[x]+3&&tget(x,y)===0) ctx.drawImage(y>w.sky[x]+25?LOOK.caveWall.stone:LOOK.caveWall.dirt,sx,sy); }
+    else if(x>=0&&x<w.W&&tget(x,y)===0&&y>caveY(x)) ctx.drawImage(y>w.sky[x]+25?LOOK.caveWall.stone:LOOK.caveWall.dirt,sx,sy); }
   ctx.fillStyle='rgba(0,0,0,0.38)'; for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){ if(bget(x,y)) ctx.fillRect(x*T+ox,y*T+oy,T,T); }
   const leaves=[], deco=[];
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){ const t=tget(x,y); if(!t) continue; const tex=GFX.tiles[t]; if(!tex) continue; const v=((x*7+y*13)&3); const sx=x*T+ox, sy=y*T+oy; const d=TILES[t];
