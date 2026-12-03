@@ -1,0 +1,3 @@
+module.exports=async()=>{ await startGame(); console.log(await ev(()=>JSON.stringify({str:G.w.feat.str11.map(s=>[s.k,s.x0,s.x1,s.y0,s.y1,s.gy]),inv:G.player.inv.length,mags:Object.keys(MAGS).length,crash:G.w.feat.crash11,
+  kisten:(()=>{ const wr=G.w.feat.wreck; const o=[]; for(let x=wr.x-14;x<=wr.x+14;x++) for(let y=wr.y-5;y<=wr.y+5;y++){ const t=tget(x,y); if(t===26||t===29) o.push([x,y,t,(G.containers[x+','+y]||[]).length]); } return o; })(),
+  a9:Object.keys(ART11).filter(k=>A9[k]&&A9[k].walk&&A9[k].walk[0].cv).length, kurt:G.ents.filter(e=>e.t==='krawatte').map(e=>[e.x/T|0,e.y/T|0])}))); };

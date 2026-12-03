@@ -1,0 +1,11 @@
+module.exports=async()=>{ await startGame(); const x=await flatX(); await go(x); await p.waitForTimeout(400); const cdp=await p.context().newCDPSession(p);
+ const touch=async(pos,ms)=>{ await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:pos.x,y:pos.y,id:1}]}); await p.waitForTimeout(ms); await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]}); await p.waitForTimeout(300); };
+ const place=(t,dx,dy)=>ev(([t,dx,dy])=>{ const P=G.player; P.dir=1; P.inv[3]={id:(TILES[t].tool==='axe'?'steinaxt':'steinhacke'),n:1}; P.sel=3; UI.refreshHot();
+   const fx=Math.floor((P.x+P.w/2)/T), fy=Math.floor((P.y+P.h-1)/T); const tx=fx+dx, ty=fy-dy; for(let yy=fy-4;yy<=fy;yy++) for(let xx=fx+1;xx<=fx+4;xx++){ G.w.tiles[yy*G.w.W+xx]=0; } if(FURN9[t]) putF11(t,tx,ty); else if(TILES[t].door){ tset(tx,fy,19); tset(tx,fy-1,19); tset(tx,fy-2,19); } else tset(tx,ty,t);
+   G.ents=G.ents.filter(e=>e.kind!=='mob'); G.cam.x=P.x-G.VW/2; G.cam.y=P.y-G.VH/2; const r=document.getElementById('c').getBoundingClientRect(); return {x:r.left+(tx*T+8-G.cam.x)*r.width/G.VW,y:r.top+(ty*T+8-G.cam.y)*r.height/G.VH,tx,ty,held:heldItem()}; },[t,dx,dy]);
+ await ev(()=>{ window._lg=[]; const uh=useHeld; useHeld=function(dt,wx,wy,f){ if(_lg.length<6) _lg.push('uh '+(wx|0)+','+(wy|0)+' f'+f+' tap'+!!V12.tap); return uh.apply(this,arguments); }; const mt=mineTick; mineTick=function(a,b,c){ if(_lg.length<12) _lg.push('mt '+a+','+b); return mt.apply(this,arguments); }; });
+ for(const [lab,t,dx,dy] of (process.env.ONLY?[['Fackel',21,2,1]]:[['Fackel',21,2,1],['Fackel unten',21,2,0],['Laterne',60,2,0],['Solarlampe',170,2,0],['Tür',19,2,0],['Kiste',26,2,0],['Radio',152,2,0]])){
+  let pos=await place(t,dx,dy); await touch(pos,90); const a=await ev(p=>tget(p.tx,p.ty)+(UI.cont?' (Kiste offen)':''),pos); await p.waitForTimeout(500); await ev(()=>{ try{ storyClose12(true); UI.close(); }catch(e){} });
+  pos=await place(t,dx,dy); await touch(pos,+(process.env.HOLD||2500)); const b=await ev(p=>tget(p.tx,p.ty),pos); await p.waitForTimeout(500); await ev(()=>{ try{ storyClose12(true); UI.close(); }catch(e){} });
+  console.log(await ev(()=>{ const r=_lg.join(' | '); _lg=[]; return r; })); console.log(lab,'Tile',t,'| kurz tippen ->',a,'| lange halten ->',b===0||b===88?'abgebaut':'noch da ('+b+')', pos.held); }
+};

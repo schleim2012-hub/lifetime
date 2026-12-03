@@ -115,7 +115,7 @@ function farmLoad10(){ const L=G.w.feat.farm10; if(!L) return; for(const o of L)
 const _killMob10=typeof killMob==='function'?killMob:null; if(_killMob10){ killMob=function(e,src){ if(e.noDrop){ e.dead=true; return; } return _killMob10(e,src); }; }
 // ---------- Radio ----------
 const RADIO10=[null,{n:'Lagerfeuer-Folk',f:'music/radio1.mp3'},{n:'Rost-Rock',f:'music/radio2.mp3'},{n:'Neon-Welle',f:'music/radio3.mp3'},{n:'Nachtjazz',f:'music/radio4.mp3'}];
-function radioToggle10(x,y){ const f=G.w.feat; f.radio10=f.radio10||{}; const k=x+','+y; const n=((f.radio10[k]||0)+1)%5; f.radio10[k]=n; sfx('click'); msg(n?`Radio: Sender ${n} – „${RADIO10[n].n}“`:'Radio aus.','#e6ce9a'); V10.radioChk=0; }
+function radioToggle10(x,y){ const f=G.w.feat; f.radio10=f.radio10||{}; const k=x+','+y; const n=((f.radio10[k]||0)+1)%RADIO10.length; f.radio10[k]=n; sfx('click'); msg(n?`Radio: Sender ${n} – „${RADIO10[n].n}“`:'Radio aus.','#e6ce9a'); V10.radioChk=0; }
 V10.radioA=null; V10.radioOn=0;
 function radioTick10(dt){ V10.radioChk=(V10.radioChk||0)-dt; if(V10.radioChk>0) return; V10.radioChk=0.4; const f=G.w&&G.w.feat; const P=G.player; let best=null, bd=1e9;
   if(f&&f.radio10&&P&&G.state==='play'){ for(const k in f.radio10){ const n=f.radio10[k]; if(!n) continue; const [x,y]=k.split(',').map(Number); if(tget(x,y)!==152&&tget(x,y)!==177){ delete f.radio10[k]; continue; } const d=Math.hypot(x*T-P.x,y*T-P.y)/T; if(d<bd){ bd=d; best={n,d}; } } }

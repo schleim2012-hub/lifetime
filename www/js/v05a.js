@@ -70,9 +70,10 @@ function countItem5(id){ let n=0; for(const s of G.player.inv) if(s&&s.id===id) 
 const BIOME_TIER={wald:0,kiefer:1,wueste:2,verbrannt:3,stadt:3,schnee:3,oedland:4};
 function biomeAt(tx){ const b=G.w&&G.w.feat&&G.w.feat.biomes; if(!b) return 'wald'; for(const s of b) if(tx>=s.x0&&tx<s.x1) return s.b; return tx<(b[0]?b[0].x0:0)?b[0].b:b[b.length-1].b; }
 tierAt=function(tx,ty){ const depth=Math.max(0,ty-(G.w.sky[tx]||0)); let base; if(G.w.feat&&G.w.feat.biomes) base=BIOME_TIER[biomeAt(tx)]||0; else { const f=G.w.feat; const ref=f&&f.wreck?f.wreck.x+7:G.w.W/2; base=Math.floor(Math.abs(tx-ref)/110); } return Math.max(0,Math.min(5,base+Math.floor(depth/35))); };
+const LIGHT_R12=5; // 1.2: Licht schützt nur noch im kleinen Umkreis (vorher 13 Kacheln)
 function lightNear(tx,ty,r){ for(let y=ty-r;y<=ty+r;y++) for(let x=tx-r;x<=tx+r;x++){ const t=tget(x,y); const d=TILES[t]; if(d&&d.light>=0.5&&!d.jammer&&(x-tx)*(x-tx)+(y-ty)*(y-ty)<=r*r) return true; } return false; }
 function jammerNear(tx,ty,r){ const J=G.w.feat.jammers||[]; for(const j of J){ if(tget(j.x,j.y)!==77) continue; if(Math.abs(j.x-tx)<=r&&Math.abs(j.y-ty)<=r) return true; } return false; }
-function spawnBlocked(sx,sy){ if(G.bloodmoon) return false; if(jammerNear(sx,sy,30)) return 'jammer'; const tier=tierAt(sx,sy); if(tier<=2&&lightNear(sx,sy,13)) return 'light'; return false; }
+function spawnBlocked(sx,sy){ if(G.bloodmoon) return false; if(jammerNear(sx,sy,30)) return 'jammer'; const tier=tierAt(sx,sy); if(tier<=2&&lightNear(sx,sy,LIGHT_R12)) return 'light'; return false; }
 function earlyMul(){ const d=G.day||1; return {hp:Math.min(1,0.55+0.08*(d-1)), dmg:Math.min(1,0.5+0.085*(d-1))}; }
 const _spawnZombieNear5=spawnZombieNear;
 spawnZombieNear=function(under,inCity,bm){ const e=_spawnZombieNear5(under,inCity,bm); if(!e) return e; const tx=Math.floor((e.x+e.w/2)/T), ty=Math.floor((e.y+e.h-1)/T);
@@ -83,18 +84,23 @@ spawnLogic=function(dt){ spawnT-=dt; if(spawnT>0) return; spawnT=1.2; const P=G.
   const hostN=near.filter(e=>e.kind==='mob'&&MOBS[e.t].zombie&&e.spawned).length; const animN=near.filter(e=>e.kind==='mob'&&MOBS[e.t].animal).length;
   const tx=Math.floor(P.x/T), ty=Math.floor(P.y/T); const city=G.w.feat.city; const inCity=city&&tx>city.x0-20&&tx<city.x1+20; const under=ty>G.w.sky[tx]+12;
   const d=G.day||1; const tier=tierAt(tx,ty); const night=isNight();
-  let max=night?Math.min(16,[2,3,4,5,6,7][d-1]||Math.min(16,7+Math.floor((d-6)/2)))+Math.max(0,tier-1):(d<=2?1:2)+(inCity?2:0)+(tier>=3?1:0);
-  let chance=night?Math.min(0.55,0.22+0.04*d):(d<=2?0.06:0.12);
-  if(G.bloodmoon){ max=12+Math.min(10,d/2|0); const total=18+d*3; if(G.bmSpawned<total&&hostN<max){ for(let i=0;i<2;i++){ const e=spawnZombieNear(under,inCity,true); if(e){ e.bm=true; G.bmSpawned++; } } } return; }
-  // Spieler im Schutz?
-  const prot=spawnBlocked(tx,ty);
-  if(prot){ if((!G.flags.protMsg||G.flags.protMsg!==prot)&&(G.clock-(V05.protT||-99))>90){ V05.protT=G.clock; G.flags.protMsg=prot; msg(prot==='jammer'?'Der Störsender summt – hier bleibt es ruhig.':'Das Licht hält die Untoten fern.','#90caf9'); } chance=0; }
-  else { if(G.flags.protMsg) G.flags.protMsg=null; if(tier>=3&&lightNear(tx,ty,13)&&!G.flags.farMsg){ G.flags.farMsg=true; msg('Hier draußen schreckt Licht die Untoten nicht ab. Du brauchst einen Störsender (Werkbank).','#ff8a65'); } }
-  if(hostN<max&&Math.random()<chance) spawnZombieNear(under,inCity,false);
+  // 1.2: deutlich mehr Gegner – Tag moderat, Nacht viel, Blutmond sehr viel; Gruppen
+  let max=night?Math.min(SPAWN12.capNight,6+Math.min(10,d)+Math.max(0,tier-1)):Math.min(SPAWN12.capDay,(d<=1?2:3)+(inCity?2:0)+(tier>=3?1:0)+Math.min(2,d/4|0));
+  let chance=night?Math.min(0.85,0.45+0.05*d):(d<=1?0.16:0.26);
+  if(G.bloodmoon){ max=Math.min(SPAWN12.capBlood,20+Math.min(14,d)); const total=30+d*5; if(G.bmSpawned<total&&hostN<max){ for(let i=0;i<3;i++){ const e=spawnZombieNear(under,inCity,true); if(e){ e.bm=true; G.bmSpawned++; } } } return; }
+  // Schutz: nur Störsender schützt den Spieler großräumig; Licht nur im kleinen Umkreis (siehe spawnBlocked + Licht-Scheu der Gegner)
+  const prot=jammerNear(tx,ty,30)?'jammer':false; const lit=tier<=2&&lightNear(tx,ty,LIGHT_R12);
+  if(prot||lit){ const k=prot||'light'; if((!G.flags.protMsg||G.flags.protMsg!==k)&&(G.clock-(V05.protT||-99))>90){ V05.protT=G.clock; G.flags.protMsg=k; msg(k==='jammer'?'Der Störsender summt – hier bleibt es ruhig.':'Das Licht hält die Untoten fern – aber nur ganz in der Nähe der Flamme.','#90caf9'); } if(prot) chance=0; }
+  else { if(G.flags.protMsg) G.flags.protMsg=null; if(tier>=3&&lightNear(tx,ty,LIGHT_R12)&&!G.flags.farMsg){ G.flags.farMsg=true; msg('Hier draußen schreckt Licht die Untoten nicht ab. Du brauchst einen Störsender (Werkbank).','#ff8a65'); } }
+  if(hostN<max&&Math.random()<chance){ const e=spawnZombieNear(under,inCity,false);
+    // Gruppen: nachts oft 2–4, tagsüber manchmal 2
+    if(e){ let g=night?(Math.random()<0.55?1:0)+(Math.random()<0.3?1:0)+(Math.random()<0.12?1:0):(Math.random()<0.2?1:0); if(MOBS[e.t].cann) g+=1; g=Math.min(g,max-hostN-1);
+      for(let i=0;i<g;i++){ const gx=Math.floor((e.x+e.w/2)/T)+(i%2?1:-1)*(1+(i>>1)+1); const gy=under?Math.floor((e.y+e.h-1)/T):surfaceY(gx)-1; if(solidAt(gx,gy)||solidAt(gx,gy-1)) continue; const o=makeMob(e.t,gx,MOBS[e.t].fly?gy-6:gy,{rad:e.rad,spawned:true,tier:e.tier}); o.hp=e.maxhp; o.maxhp=e.maxhp; o.dmgMul=e.dmgMul; G.ents.push(o); } } }
   if(!night&&animN<5&&!inCity&&!under&&Math.random()<0.2){ const sx=tx+(Math.random()<0.5?-1:1)*(30+Math.random()*15|0); const sy=surfaceY(sx)-1; const gt=tget(sx,sy+1); const b=biomeAt(sx);
     const pool=b==='schnee'?['hase','hirsch','hase']:b==='wueste'||b==='oedland'?['hase','huhn']:['hase','hirsch','huhn','hase']; if(gt===2||gt===4||gt===47||gt===82||gt===75) G.ents.push(makeMob(pool[Math.random()*pool.length|0],sx,sy)); }
-  if(night&&d>=5&&tier>=2&&!G.ents.some(e=>!e.dead&&MOBS[e.t]&&MOBS[e.t].mutant&&!e.sleep)&&Math.random()<0.004){ const sx=tx+(Math.random()<0.5?-40:40); const sy=surfaceY(sx)-1; if(!spawnBlocked(sx,sy)){ const e=makeMob(inCity&&Math.random()<0.6?'mantelmann':['doppelkopf','armige','spinnenfrau','brocken','mantelmann'][Math.random()*5|0],sx,sy); e.wander=true; G.ents.push(e); msg('Etwas Großes streift durch die Nacht …','#e040fb'); } }
+  if(night&&d>=4&&tier>=2&&!G.ents.some(e=>!e.dead&&MOBS[e.t]&&MOBS[e.t].mutant&&!e.sleep)&&Math.random()<0.008){ const sx=tx+(Math.random()<0.5?-40:40); const sy=surfaceY(sx)-1; if(!spawnBlocked(sx,sy)){ const e=makeMob(inCity&&Math.random()<0.6?'mantelmann':['doppelkopf','armige','spinnenfrau','brocken','mantelmann'][Math.random()*5|0],sx,sy); e.wander=true; G.ents.push(e); msg('Etwas Großes streift durch die Nacht …','#e040fb'); } }
   for(const e of G.ents){ if(!e.dead&&e.kind==='mob'&&e.spawned&&Math.abs(e.x-P.x)>110*T) e.dead=true; } };
+const SPAWN12={capDay:7,capNight:22,capBlood:34};
 // Gegner, die in Schutzzonen hineinlaufen, verlieren das Interesse (nur Tag-Spawns, nicht Blutmond)
 // ---------- Störsender platzieren / merken ----------
 const _tset5=tset; tset=function(x,y,t){ const old=G.w?tget(x,y):0; _tset5(x,y,t); if(!G.w||!G.w.feat) return; if(t===77){ (G.w.feat.jammers=G.w.feat.jammers||[]).push({x,y}); } else if(old===77&&G.w.feat.jammers){ G.w.feat.jammers=G.w.feat.jammers.filter(j=>!(j.x===x&&j.y===y)); } };

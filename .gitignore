@@ -26,3 +26,9 @@ art-src/v11/out/
 art-src/v11/old/
 art-src/v11/new/
 art-src/v11/sound/*.wav
+
+# 1.2: generierte Quellbilder, Suno-Rohdateien (fertige OGGs liegen in www/music/suno/)
+art-src/v12/*.jpg
+art-src/v12/out/
+art-src/pete_feedback/
+music-suno/

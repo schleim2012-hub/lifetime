@@ -1,0 +1,3 @@
+module.exports=async()=>{ await startGame(); await ev(()=>{ const s=G.w.feat.biomes.find(s=>s.b==='wueste'); const x=(s.x0+s.x1)>>1; const P=G.player; P.x=x*T; P.y=(surfaceY(x)-3)*T; G.ents=G.ents.filter(e=>e.kind!=='mob'); G.time=0.45;
+  ['ghul_m','ghul_f','ghul_boss','ghul_m'].forEach((lk,i)=>{ const tx=x+4+i*3; const e=makeMob('kannibale',tx,surfaceY(tx)-1); e.look=lk; e.dir=-1; G.ents.push(e); }); G.cam.x=P.x-G.VW/2; });
+ for(let i=0;i<6;i++){ await p.waitForTimeout(400); await ev(()=>{ try{storyClose12(true);}catch(e){} G.player.hp=G.player.maxhp; }); } await shot('ghule_wueste',0); await p.waitForTimeout(1200); await shot('ghule_wueste_angriff',0); };

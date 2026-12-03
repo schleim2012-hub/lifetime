@@ -1,0 +1,18 @@
+module.exports=async()=>{ await startGame(); await ev(()=>{ audioInit&&audioInit(); });
+ const st=()=>ev(()=>{ const f=MUSIC_FILES[SND.mode]; const tr=MUSX.tr[f]; return {mode:SND.mode,st:G.state,pz:!!(G.paused||G.pause),box:!!V12.box,q:V12.q.length,bt:V12.box?(document.querySelector('#rpg12').textContent||'').slice(0,60):'',msgs:(G.msgs||[]).slice(-1).map(m=>m.t||m.text),file:f,buf:!!(tr&&tr.buf),ok:tr?tr.ok:null,gain:tr&&tr.g?+tr.g.gain.value.toFixed(3):null,dur:tr&&tr.buf?Math.round(tr.buf.duration):null,loaded:Object.keys(MUSX.tr).length}; });
+ const at=async(lab,f)=>{ await ev(f); for(let i=0;i<13;i++){ await p.waitForTimeout(500); await ev(()=>{ storyClose12(true); G.player.hp=G.player.maxhp; }); } console.log(lab.padEnd(14),JSON.stringify(await st())); };
+ const bx=b=>`(()=>{ const s=G.w.feat.biomes.find(s=>s.b==='${b}'); if(!s) return; const x=(s.x0+s.x1)>>1; const P=G.player; P.x=x*T; P.y=(surfaceY(x)-3)*T; P.vx=P.vy=0; G.ents=G.ents.filter(e=>e.kind!=='mob'); G.time=0.3; G.bloodmoon=false; G.combatT=0; })()`;
+ console.log('Biome',await ev(()=>G.w.feat.biomes.map(s=>s.b).join(',')));
+ for(const b of ['wald','kiefer','wueste','oedland','schnee','stadt','verbrannt']) await at(b,new Function(bx(b)));
+ await at('nacht(wald)',new Function(bx('wald')+';G.time=0.9'));
+ await at('hoehle',()=>{ const P=G.player; const x=Math.floor(P.x/T); P.y=(G.w.sky[x]+30)*T; G.time=0.3; });
+ await at('glut',()=>{ const P=G.player; P.y=(G.w.H-20)*T; });
+ await at('wolken',()=>{ const P=G.player; const x=Math.floor(P.x/T); const y=16; for(let xx=x-3;xx<=x+3;xx++){ for(let yy=y-4;yy<y;yy++) G.w.tiles[yy*G.w.W+xx]=0; tset(xx,y,127); } P.y=(y-3)*T; P.vy=0; });
+ await at('kampf',()=>{ const P=G.player; const x=Math.floor(P.x/T); P.y=(surfaceY(x)-3)*T; G.fightT=9; });
+ await at('blutmond',()=>{ G.fightT=0; G.combatT=0; G.bloodmoon=true; });
+ await at('boss',()=>{ G.bloodmoon=false; const P=G.player; const k=Object.keys(MOBS).find(k=>MOBS[k].boss); const e=makeMob(k,Math.floor(P.x/T)+12,surfaceY(Math.floor(P.x/T)+12)-1); G.ents.push(e); G.boss=e; hurtPlayer=function(){}; });
+ await ev(()=>{ for(const e of G.ents) if(e.kind==='mob') e.dead=true; G.boss=null; G.fightT=0; G.combatT=0; });
+ await at('zurück kiefer',new Function(bx('kiefer')));
+ const f1=await ev(()=>MUSIC_FILES[SND.mode]); await ev(()=>{ const tr=MUSX.tr[MUSIC_FILES[SND.mode]]; tr.t0=SND.ctx.currentTime-tr.buf.duration; }); await p.waitForTimeout(7000); await ev(()=>storyClose12(true)); console.log('Wechsel nach Durchlauf:',f1,'->',await ev(()=>MUSIC_FILES[SND.mode]));
+ await p.waitForTimeout(30000); console.log('nach 20s', JSON.stringify(await st()));
+};
