@@ -1,0 +1,14 @@
+const pw=require('/usr/local/lib/pnpm/5/.pnpm/playwright-core@1.59.1/node_modules/playwright-core');
+const S='/workspace/lifetime/shots/v13/'; const mode=process.argv[2]||'all'; const has=m=>mode==='all'||mode.split(',').includes(m);
+const VP=(process.argv[3]||'780x360x3').split('x').map(Number);
+(async()=>{ const b=await pw.chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']}); const ctx=await b.newContext({viewport:{width:VP[0],height:VP[1]},deviceScaleFactor:VP[2],isMobile:true,hasTouch:true}); const p=await ctx.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message)); p.on('console',m=>{ if(m.type()==='error') errs.push(m.text()); });
+ await p.goto('http://localhost:18611/index.html'); await p.evaluate(()=>{ localStorage.clear(); localStorage.setItem('lifetime_intro_seen','1'); }); await p.reload(); await p.waitForTimeout(2500);
+ const shot=async(n,w)=>{ if(w) await p.waitForTimeout(w); await p.screenshot({path:S+n+'.png'}); };
+ const ev=(f,a)=>p.evaluate(f,a); const log=async(l,f,a)=>console.log(l,JSON.stringify(await p.evaluate(f,a)));
+ global.p=p; global.ev=ev; global.log=log; global.shot=shot; global.has=has; global.VP=VP;
+ const startGame=async()=>{ await ev(()=>{ if(typeof quickStart9==='function') quickStart9(); else document.getElementById('t-new').click(); }); await p.waitForTimeout(2500); await ev(()=>{ if(typeof storyClose12==='function') storyClose12(true); hurtPlayer=function(){}; G.time=0.3; G.msgs=[]; }); };
+ global.startGame=startGame;
+ const go=async(x)=>ev(x=>{ const P=G.player; x=x||G.w.spawn.x+30; P.x=x*T; P.y=(surfaceY(x)-3)*T; P.vx=P.vy=0; G.ents=G.ents.filter(e=>e.kind!=='mob'); G.cam.x=P.x-G.VW/2; G.cam.y=P.y-G.VH/2; G.msgs=[]; UI.msgs&&UI.msgs(); },x); global.go=go;
+ const flatX=()=>ev(()=>{ for(let i=0;i<1400;i++){ const x=G.w.spawn.x+((i%2)?1:-1)*(30+Math.floor(i/2)*3); if(x<40||x>G.w.W-40) continue; const s0=surfaceY(x); let ok=true; for(let k=-18;k<=12;k++){ const s=surfaceY(x+k); if(Math.abs(s-s0)>0||TILES[tget(x+k,s-2)].s||TILES[tget(x+k,s-4)].s||tget(x+k,s)===5||TILES[tget(x+k,s-1)].s){ ok=false; break; } } if(ok) return x; } return G.w.spawn.x; }); global.flatX=flatX;
+ for(const f of (process.env.T10||'pad').split(',').filter(Boolean)) await require('./t13/'+f+'.js')();
+ console.log('errs',errs.slice(0,10)); await b.close(); })();
