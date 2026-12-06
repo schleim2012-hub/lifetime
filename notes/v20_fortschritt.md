@@ -65,3 +65,4 @@ SFX Runde 3 Gen-IDs: zap qGnDxXEXYCeqgCniVpUg, amb_cave P5CccurMrs08m2JbasWV, am
 - Performance: Frametime wie 2.1 (≈32–34 ms bei 4× CPU-Drossel).
 - [x] Nachtrag 2.2: Ausrüstungsplätze mit Silhouetten (Kopf/Brust/Beine/Füße/Zubehör) und einzeiligen Beschriftungen (vorher graue Kästen, „ZUBEHÖR 2“ umgebrochen); Heiligtum hält Abstand zur Verderbnis; Heiligtum entsteht zuverlässig, sobald Hardmode aktiv ist und noch keines existiert.
 - [x] Fehler (seit 2.0): Nach Tod → neue Welt/Laden blieb das Todes-Overlay im DOM → Controller hing im Menü-Modus (Stick ohne Wirkung). Overlay wird jetzt bei newGame/loadGame entfernt (v22d.js). Test t20/paddeath22.
+- [x] 2.2 (vc19) deployt 06.12.2026 20:21 (Berlin): sha256 d62e60f38e0df3b423c1a296b72f7b207ef99d9bc47bc16ebdc050072a341e1a, 52,86 MB, signiert v2+v3, Tag v2.2 (61578dc), gh-pages 267677f, curl 200 + application/vnd.android.package-archive
