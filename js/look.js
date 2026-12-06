@@ -121,9 +121,9 @@ drawBackground=function(){
     ctx.fillStyle=bm?'#e02020':'#eef0f8'; ctx.fillRect(mx-9,my-11,18,22); ctx.fillRect(mx-11,my-9,22,18); ctx.fillStyle=bm?'#a01010':'#c8cce0'; ctx.fillRect(mx-5,my-5,4,4); ctx.fillRect(mx+3,my+2,3,3); ctx.fillRect(mx-2,my+5,2,2); }
   }
   // Wolken
-  const span=VW+400; for(let i=0;i<8;i++){ const cl=LOOK.clouds[i%5]; let x=((i*331+G.clock*(3+i%3)-cam.x*0.05)%span+span)%span-200; const y=14+((i*53)%70)-Math.max(0,(84*T-cam.y-VH*0.55))*0.02; ctx.globalAlpha=0.35+dl*0.65; ctx.drawImage(cl,x|0,y|0); ctx.globalAlpha=1; }
+  const span=VW+400; for(let i=0;i<8;i++){ const cl=LOOK.clouds[i%5]; let x=((i*331+G.clock*(3+i%3)-cam.x*0.05)%span+span)%span-200; const y=14+((i*53)%70)-Math.max(0,(((typeof surfSm23==='function'?surfSm23():84)*T-cam.y)-VH*0.55))*0.02; ctx.globalAlpha=0.35+dl*0.65; ctx.drawImage(cl,x|0,y|0); ctx.globalAlpha=1; }
   // Parallax
-  const surf=84*T-cam.y; // Oberflächenlinie auf dem Bildschirm
+  const surf=((typeof surfSm23==='function'?surfSm23():84)*T-cam.y); // Oberflächenlinie auf dem Bildschirm
   for(const Ly of LOOK.layers){ const off=-(((cam.x*Ly.f)%1024)+1024)%1024; const by=Math.round(VH*Ly.y+(surf-VH*0.55)*Ly.f*1.6);
     if(by-Ly.H>VH) continue; for(let x=off;x<VW;x+=1024) ctx.drawImage(Ly.c,Math.round(x),by-Ly.H); ctx.fillStyle=Ly.base; ctx.fillRect(0,by,VW,VH-by+1); }
   // Stadt-Silhouette

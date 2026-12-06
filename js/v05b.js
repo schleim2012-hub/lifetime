@@ -131,14 +131,14 @@ function buildBG5(){ const W=1024; const mk=H=>{ const c=mkCanvas(W,H); return [
   BG5.schnee.push(pines(120,'#2a3e4a',61,18,0.5,0.95)); }
 function biomeWeights5(){ const f=G.w.feat; if(!f.biomes) return null; const cxT=(G.cam.x+G.VW/2)/T; const res={}; for(const s of f.biomes){ const d=Math.max(s.x0-cxT,cxT-s.x1,0); const wgt=Math.max(0,1-d/30); if(wgt>0) res[s.b]=Math.max(res[s.b]||0,wgt); } return res; }
 const _drawBackground5=drawBackground;
-drawBackground=function(){ _drawBackground5(); if(!G.w||!G.w.feat||!G.w.feat.biomes) return; try{ if(!BG5.wueste) buildBG5(); const ws=biomeWeights5(); const cam=G.cam, VW=G.VW, VH=G.VH; const surf=84*T-cam.y; const dl=dayLight();
+drawBackground=function(){ _drawBackground5(); if(!G.w||!G.w.feat||!G.w.feat.biomes) return; try{ if(!BG5.wueste) buildBG5(); const ws=biomeWeights5(); const cam=G.cam, VW=G.VW, VH=G.VH; const surf=((typeof surfSm23==='function'?surfSm23():84)*T-cam.y); const dl=dayLight();
     for(const b in ws){ const Ls=BG5[b]; if(!Ls) continue; ctx.save(); ctx.globalAlpha=Math.min(1,ws[b]); for(const Ly of Ls){ const off=-(((cam.x*Ly.f)%1024)+1024)%1024; const by=Math.round(VH*Ly.y+(surf-VH*0.55)*Ly.f*1.6); if(by-Ly.H>VH) continue; for(let x=off;x<VW;x+=1024) ctx.drawImage(Ly.c,Math.round(x),by-Ly.H); ctx.fillStyle=Ly.base; ctx.fillRect(0,by,VW,VH-by+1); } ctx.restore(); }
     // Rauchsäulen in der verbrannten Zone
-    if(ws.verbrannt){ ctx.save(); ctx.globalAlpha=0.35*ws.verbrannt; for(let i=0;i<5;i++){ const x=((i*260-cam.x*0.15)%(VW+300)+VW+300)%(VW+300)-150; for(let k=0;k<14;k++){ const yy=VH*0.7-k*14-(G.clock*6%14); const r=8+k*2.2; ctx.fillStyle=k%2?'#2a2422':'#3a3230'; ctx.beginPath(); ctx.arc(x+Math.sin(k*0.7+G.clock*0.3+i)*6+k*3,yy,r,0,7); ctx.fill(); } } ctx.restore(); }
+    if(ws.verbrannt){ ctx.save(); ctx.globalAlpha=0.35*ws.verbrannt; for(let i=0;i<5;i++){ const x=((i*260-cam.x*0.15)%(VW+300)+VW+300)%(VW+300)-150; for(let k=0;k<14;k++){ const yy=VH*0.7-k*14-(G.clock*6%14); const r=10+k*2.6; ctx.drawImage(puff23(),Math.round(x+Math.sin(k*0.7+G.clock*0.3+i)*6+k*3-r*1.4),Math.round(yy-r*1.4),Math.round(r*2.8),Math.round(r*2.8)); } } ctx.restore(); }
     const tint=(1-dl)*0.72; if(tint>0.01){ ctx.fillStyle=G.bloodmoon?`rgba(40,0,0,${tint})`:`rgba(6,10,30,${tint})`; ctx.fillRect(0,0,VW,VH); }
     // Biome-Farbstich
     const T5={wueste:'rgba(255,190,90,0.10)',schnee:'rgba(200,225,255,0.12)',verbrannt:'rgba(60,20,10,0.18)',oedland:'rgba(200,90,40,0.10)'}; for(const b in ws){ if(T5[b]){ ctx.globalAlpha=ws[b]; ctx.fillStyle=T5[b]; ctx.fillRect(0,0,VW,VH); ctx.globalAlpha=1; } }
-    drawDeco5(); }catch(e){ console.error(e); } };
+    if(typeof deco23==='function') deco23(tint); else drawDeco5(); }catch(e){ console.error(e); } };
 // Biome-Atmosphäre (Partikel + Tönung) – vor dem Licht
 const _drawFog5=drawFog;
 drawFog=function(ox,oy){ _drawFog5(ox,oy); if(!G.w||!G.w.feat.biomes) return; const ws=biomeWeights5(); const VW=G.VW, VH=G.VH;
