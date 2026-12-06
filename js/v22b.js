@@ -3,20 +3,20 @@
 const M22={img:{},fx:[]};
 for(const k in BART22){ const im=new Image(); im.src=BART22[k]; M22.img[k]=im; }
 // ---------- Gegenstände ----------
-I('heiligbarren22',{n:'Heiligbarren',ic:'bar',col:'#ffe070',st:99,d:'Von mechanischen Bossen. Das edelste Metall.'});
-I('seelemacht22',{n:'Seele der Macht',ic:'gem',col:'#6aa8ff',st:99,d:'Vom Zerstörer.'});
-I('seelesicht22',{n:'Seele der Sicht',ic:'gem',col:'#6aff8a',st:99,d:'Von den Zwillingen.'});
-I('seeleschreck22',{n:'Seele des Schreckens',ic:'gem',col:'#ff6a4a',st:99,d:'Vom Stahlschädel.'});
-I('mechwurm22',{n:'Mechanischer Wurm',type:'summon',st:5,ic:'offering',col:'#c03030',mech22:'zer',d:'Nachts im Hardmode benutzen: ruft den Zerstörer.'});
-I('mechauge22',{n:'Mechanisches Auge',type:'summon',st:5,ic:'offering',col:'#e04040',mech22:'zw',d:'Nachts im Hardmode benutzen: ruft die Zwillinge.'});
-I('mechschaedel22',{n:'Mechanischer Schädel',type:'summon',st:5,ic:'offering',col:'#a8a8b0',mech22:'st',d:'Nachts im Hardmode benutzen: ruft den Stahlschädel.'});
+I('heiligbarren22',{n:'Heiligbarren',ic:'bar',col:'#ffe070',st:99,d:'Von den Schrott-Bossen. Das edelste Altmetall.'});
+I('seelemacht22',{n:'Seele der Macht',ic:'gem',col:'#6aa8ff',st:99,d:'Von der Geisterbahn.'});
+I('seelesicht22',{n:'Seele der Sicht',ic:'gem',col:'#6aff8a',st:99,d:'Von den Glotzzwillingen.'});
+I('seeleschreck22',{n:'Seele des Schreckens',ic:'gem',col:'#ff6a4a',st:99,d:'Von Schrott-Schorsch.'});
+I('mechwurm22',{n:'Entwertete Fahrkarte',type:'summon',st:5,ic:'offering',col:'#c03030',mech22:'zer',d:'Nachts im Hardmode benutzen: ruft die Geisterbahn.'});
+I('mechauge22',{n:'Alte Fernbedienung',type:'summon',st:5,ic:'offering',col:'#e04040',mech22:'zw',d:'Nachts im Hardmode benutzen: ruft die Glotzzwillinge.'});
+I('mechschaedel22',{n:'Rostiger Ölkanister',type:'summon',st:5,ic:'offering',col:'#a8a8b0',mech22:'st',d:'Nachts im Hardmode benutzen: ruft Schrott-Schorsch.'});
 I('heiligeklinge22',{n:'Heilige Klinge',type:'weapon',st:1,ic:'sword',col:'#ffe070',dmg:68,rate:0.26,reach:3,d:'Golden und gnadenlos schnell.'});
 I('heiligbohrer22',{n:'Heiliger Bohrer',type:'tool',st:1,ic:'pick',col:'#ffe070',tool:{pick:18,axe:6,hand:3},dmg:34,rate:0.16,reach:5,d:'Baut alles ab – auch Bäume.'});
 I('heiligerhelm22',{n:'Heiliger Helm',type:'armor',st:1,slot:'head',ic:'helmet',col:'#ffe070',def:14});
 I('heiligerpanzer22',{n:'Heiliger Panzer',type:'armor',st:1,slot:'body',ic:'jacket',col:'#ffe070',def:20,warm:12});
 I('heiligebeine22',{n:'Heilige Beinschienen',type:'armor',st:1,slot:'legs',ic:'pants',col:'#ffe070',def:12});
 I('lichtscheibe22',{n:'Lichtscheibe',type:'weapon',st:1,ic:'sword',col:'#6aa8ff',dmg:58,rate:0.2,reach:3,d:'Aus Seelen der Macht. Schneidet in Lichtgeschwindigkeit.'});
-I('zwillingsblick22',{n:'Zwillingsblick',type:'armor',st:1,slot:'acc',ic:'ring',col:'#6aff8a',def:4,d:'Zubehör: +4 Verteidigung. Du siehst Gegner früher.'});
+I('zwillingsblick22',{n:'Glotzblick',type:'armor',st:1,slot:'acc',ic:'ring',col:'#6aff8a',def:4,d:'Zubehör: +4 Verteidigung. Du siehst Gegner früher.'});
 I('schreckenskette22',{n:'Schreckenskette',type:'weapon',st:1,ic:'sword',col:'#ff6a4a',dmg:74,rate:0.38,reach:4,d:'Aus Seelen des Schreckens. Schwer und weitreichend.'});
 RECIPES.push(
  {o:'mechwurm22',i:{fauleschuppe21:6,eisen:5,seelenacht22:6},at:'amboss'},
@@ -30,18 +30,18 @@ RECIPES.push(
  {o:'schreckenskette22',i:{heiligbarren22:8,seeleschreck22:15},at:'amboss'});
 // ---------- Gegner ----------
 Object.assign(MOBS,{
- zerstoerer22:{n:'Der Zerstörer',hp:15000,spd:320,dmg:48,w:40,h:40,xp:3000,boss:true,mech22:'zer',col:'#c03030',bestB21:'Boss · Mechanischer Wurm'},
- zerglied22:{n:'Zerstörer-Glied',hp:1,spd:0,dmg:30,w:28,h:28,xp:0,boss:true,part22:true},
- sonde22:{n:'Sonde',hp:160,spd:200,dmg:20,w:18,h:18,xp:25,boss:true,part22:true,fly:true},
- retinazer22:{n:'Retinazer',hp:6000,spd:380,dmg:42,w:46,h:46,xp:1600,boss:true,mech22:'zw',col:'#e04040',bestB21:'Boss · Mechanisches Auge'},
- spazmatism22:{n:'Spazmatism',hp:6600,spd:380,dmg:46,w:46,h:46,xp:1600,boss:true,mech22:'zw',col:'#40c040',bestB21:'Boss · Mechanisches Auge'},
- stahlschaedel22:{n:'Der Stahlschädel',hp:8500,spd:300,dmg:46,w:56,h:62,xp:3000,boss:true,mech22:'st',col:'#a8a8b0',bestB21:'Boss · Mechanischer Schädel'},
+ zerstoerer22:{n:'Die Geisterbahn',hp:15000,spd:320,dmg:48,w:40,h:40,xp:3000,boss:true,mech22:'zer',col:'#c03030',bestB21:'Boss · Schrott-Boss'},
+ zerglied22:{n:'Waggon',hp:1,spd:0,dmg:30,w:28,h:28,xp:0,boss:true,part22:true},
+ sonde22:{n:'Drohne',hp:160,spd:200,dmg:20,w:18,h:18,xp:25,boss:true,part22:true,fly:true},
+ retinazer22:{n:'Glotze Rot',hp:6000,spd:380,dmg:42,w:46,h:46,xp:1600,boss:true,mech22:'zw',col:'#e04040',bestB21:'Boss · Schrott-Boss'},
+ spazmatism22:{n:'Glotze Grün',hp:6600,spd:380,dmg:46,w:46,h:46,xp:1600,boss:true,mech22:'zw',col:'#40c040',bestB21:'Boss · Schrott-Boss'},
+ stahlschaedel22:{n:'Schrott-Schorsch',hp:8500,spd:300,dmg:46,w:56,h:62,xp:3000,boss:true,mech22:'st',col:'#a8a8b0',bestB21:'Boss · Schrott-Boss'},
  stahlhand22:{n:'Stahlarm',hp:2000,spd:0,dmg:38,w:34,h:30,xp:200,boss:true,part22:true}});
 Object.assign(BOSS20.cfg,{
- zerstoerer22:{s:1,hp:1,title:'DER ZERSTÖRER',sub:'Ein Wurm aus Stahl, so lang wie die Nacht'},
- retinazer22:{s:1,hp:1,title:'DIE ZWILLINGE',sub:'Retinazer & Spazmatism – sie sehen alles'},
- spazmatism22:{s:1,hp:1,title:'DIE ZWILLINGE',sub:'Retinazer & Spazmatism – sie sehen alles'},
- stahlschaedel22:{s:1,hp:1,title:'DER STAHLSCHÄDEL',sub:'Vier Arme, kein Gewissen'}});
+ zerstoerer22:{s:1,hp:1,title:'DIE GEISTERBAHN',sub:'Nächster Halt: Endstation'},
+ retinazer22:{s:1,hp:1,title:'DIE GLOTZZWILLINGE',sub:'Glotze Rot & Glotze Grün – Sendeschluss gibt es nicht'},
+ spazmatism22:{s:1,hp:1,title:'DIE GLOTZZWILLINGE',sub:'Glotze Rot & Glotze Grün – Sendeschluss gibt es nicht'},
+ stahlschaedel22:{s:1,hp:1,title:'SCHROTT-SCHORSCH',sub:'Vier Arme vom Schrottplatz, kein Gewissen'}});
 try{ if(ART.crea){ ART.crea.zerstoerer22=[BART22.zer_kopf]; ART.crea.retinazer22=[BART22.zw_ret]; ART.crea.spazmatism22=[BART22.zw_spa]; ART.crea.stahlschaedel22=[BART22.st_kopf]; } }catch(e){}
 try{ Object.assign(BIMG21,{zerstoerer22:BART22.zer_kopf,retinazer22:BART22.zw_ret,spazmatism22:BART22.zw_spa,stahlschaedel22:BART22.st_kopf}); }catch(e){}
 const _bestList22=bestList21; bestList21=function(){ return _bestList22().filter(k=>!MOBS[k].part22); };
@@ -55,10 +55,10 @@ function bossStart22(e){ e.b20=1; e.ph20=1; e.maxhp=e.hp; G.boss=e; BOSS20.intro
 function spawnMech22(k){ const P=G.player; const px=Math.floor((P.x+P.w/2)/T), py=Math.floor((P.y+P.h/2)/T);
   if(k==='zer'){ const s=Math.random()<0.5?-1:1; const e=makeMob('zerstoerer22',px+s*34,py+26,{boss:true}); e.vx=-s*60; e.vy=-260; e.ang=-Math.PI/2; e.segs=[]; const n=28; const segs=[];
     for(let i=0;i<n;i++){ const g=makeMob('zerglied22',0,0,{boss:true,b20:1}); g.head22=e; g.idx=i; g.tail=i===n-1; g.cx=e.x+e.w/2; g.cy=e.y+e.h/2+(i+1)*28; g.x=g.cx-g.w/2; g.y=g.cy-g.h/2; g.ang=-Math.PI/2; segs.push(g); }
-    e.segs=segs; for(let i=n-1;i>=0;i--) G.ents.push(segs[i]); G.ents.push(e); bossStart22(e); msg('Der Boden bebt … Der Zerstörer gräbt sich heran!','#ff1744'); }
-  else if(k==='zw'){ const a=makeMob('retinazer22',px-24,py-14,{boss:true}), b=makeMob('spazmatism22',px+24,py-14,{boss:true}); a.tw22=b; b.tw22=a; a.side=-1; b.side=1; a.face=b.face=Math.PI/2; G.ents.push(a,b); bossStart22(a); b.b20=1; b.ph20=1; msg('Zwei Augen öffnen sich am Himmel …','#ff1744'); }
+    e.segs=segs; for(let i=n-1;i>=0;i--) G.ents.push(segs[i]); G.ents.push(e); bossStart22(e); msg('Der Boden bebt … Die Geisterbahn rattert heran!','#ff1744'); }
+  else if(k==='zw'){ const a=makeMob('retinazer22',px-24,py-14,{boss:true}), b=makeMob('spazmatism22',px+24,py-14,{boss:true}); a.tw22=b; b.tw22=a; a.side=-1; b.side=1; a.face=b.face=Math.PI/2; G.ents.push(a,b); bossStart22(a); b.b20=1; b.ph20=1; msg('Zwei alte Fernseher flimmern am Himmel …','#ff1744'); }
   else { const e=makeMob('stahlschaedel22',px,py-16,{boss:true}); e.hands=[]; for(const [hk,ox,oy] of [['saege',-118,40],['zange',-66,92],['kanone',66,92],['laser',118,40]]){ const h=makeMob('stahlhand22',0,0,{boss:true,b20:1}); h.skull=e; h.hk=hk; h.ox=ox; h.oy=oy; h.cx=e.x+e.w/2+ox; h.cy=e.y+e.h/2+oy; h.x=h.cx-h.w/2; h.y=h.cy-h.h/2; h.t22=1.5+Math.random()*2; h.st22='idle'; e.hands.push(h); G.ents.push(h); }
-    G.ents.push(e); bossStart22(e); msg('Metall kreischt. Der Stahlschädel erhebt sich!','#ff1744'); } }
+    G.ents.push(e); bossStart22(e); msg('Metall kreischt. Schrott-Schorsch erhebt sich!','#ff1744'); } }
 // ---------- Projektile (eigene Liste: Laser gehen durch Wände wie bei Terraria) ----------
 function mp22(o){ (G.mp22=G.mp22||[]).push(Object.assign({life:3,r:3,grav:0},o)); }
 function hitP22(x,y,r){ const P=G.player; return x+r>P.x&&x-r<P.x+P.w&&y+r>P.y&&y-r<P.y+P.h; }
@@ -140,7 +140,7 @@ function stUpdate(e,dt){ const [tx,ty]=pc22(); const cx=e.x+e.w/2, cy=e.y+e.h/2;
   if(shouldFlee22(e)){ e.flee22-=dt; e.vy-=500*dt; e.y+=e.vy*dt; e.spinA=(e.spinA||0)+dt*14; if(e.flee22<=0) vanish22(e); return; }
   phase22(e); const ph=e.ph20||1; const hands=(e.hands||[]).filter(h=>!h.dead).length;
   e.sc22=(e.sc22==null?(ph>=2?3:12):e.sc22)-dt; if(e.spin22>0) e.spin22-=dt;
-  if(e.sc22<=0&&!(e.spin22>0)&&(ph>=2||hands===0)){ e.spin22=ph>=3?5:4; e.sc22=(ph>=3?7:11)+e.spin22; sfx('saw'); if(typeof banner20==='function'&&!e.sm22){ e.sm22=1; msg('Der Stahlschädel dreht durch!','#ff6a5a'); } }
+  if(e.sc22<=0&&!(e.spin22>0)&&(ph>=2||hands===0)){ e.spin22=ph>=3?5:4; e.sc22=(ph>=3?7:11)+e.spin22; sfx('saw'); if(typeof banner20==='function'&&!e.sm22){ e.sm22=1; msg('Schrott-Schorsch dreht durch!','#ff6a5a'); } }
   if(hands===0&&!(e.spin22>0)) e.sc22=Math.min(e.sc22,1.2);
   const spinning=e.spin22>0; let gx=tx, gy=ty-Math.min(150,(G.VH||340)*0.3), mx=300; if(spinning){ gy=ty; mx=ph>=3?330:260; }
   const k=spinning?3:2; let dvx=(gx-cx)*k, dvy=(gy-cy)*k; const dl=Math.hypot(dvx,dvy); if(dl>mx){ dvx*=mx/dl; dvy*=mx/dl; } e.vx+=(dvx-e.vx)*Math.min(1,dt*(spinning?4:2.5)); e.vy+=(dvy-e.vy)*Math.min(1,dt*(spinning?4:2.5)); e.x+=e.vx*dt; e.y+=e.vy*dt;
@@ -167,7 +167,7 @@ const _hurtMob22=hurtMob; hurtMob=function(e,dmg,src,kb){ const d=e&&MOBS[e.t]; 
   if(e.t==='stahlschaedel22'&&e.spin22>0) dmg*=0.5; const r=_hurtMob22.call(this,e,dmg,src,0); if(!e.dead) sparks22(e.x+e.w/2,e.y+e.h/3); return r; };
 function partDie22(e,src,quiet){ if(e.dead) return; e.dead=true; const x=e.x+e.w/2, y=e.y+e.h/2; if(quiet&&e.t==='zerglied22'){ return; }
   sfx('boom'); for(let i=0;i<(e.t==='stahlhand22'?40:16);i++){ const a=Math.random()*Math.PI*2, v=60+Math.random()*260; G.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,life:0.5+Math.random()*0.5,col:['#ffd54f','#ff7a20','#8a8a94','#3a3a40'][i%4],sz:2,light:0.6}); }
-  if(e.t==='stahlhand22'&&!quiet){ G.cam.shake=Math.max(G.cam.shake||0,9); msg({saege:'Die Säge',zange:'Die Zange',kanone:'Die Kanone',laser:'Der Laser'}[e.hk]+' des Stahlschädels ist zerstört!','#ffd54f'); try{ gainXP(MOBS[e.t].xp); }catch(err){} }
+  if(e.t==='stahlhand22'&&!quiet){ G.cam.shake=Math.max(G.cam.shake||0,9); msg({saege:'Die Säge',zange:'Die Zange',kanone:'Die Kanone',laser:'Der Laser'}[e.hk]+' von Schrott-Schorsch ist zerstört!','#ffd54f'); try{ gainXP(MOBS[e.t].xp); }catch(err){} }
   if(e.t==='sonde22'&&!quiet){ try{ gainXP(MOBS[e.t].xp); }catch(err){} if(Math.random()<0.25) spawnDrop('herz'in ITEMS?'herz':'kronkorken',1,x,y); } }
 const _killMob22b=killMob; killMob=function(e,src){ const d=e&&MOBS[e.t]; if(d&&d.part22){ if(!e.dead) partDie22(e,src); return; } const was=e.dead; const r=_killMob22b.apply(this,arguments); try{ if(!was&&d&&d.mech22) mechDead22(e); }catch(err){ console.error(err); } return r; };
 function loot22(x,y,soul){ const R=(a,b)=>a+Math.random()*(b-a+1)|0; spawnDrop('heiligbarren22',R(20,30),x,y); spawnDrop(soul,R(25,40),x+8,y); spawnDrop('kronkorken',R(150,220),x-8,y); if(Math.random()<0.5) spawnDrop('seelelicht22',R(3,6),x,y); }
@@ -175,13 +175,14 @@ function mechDead22(e){ const x=e.x+e.w/2, y=e.y+e.h/2; G.flags.mech22=G.flags.m
   if(e.t==='zerstoerer22'){ let i=0; for(const s of e.segs){ if(s.dead) continue; const sx=s.cx, sy=s.cy; M22.fx.push({t:0.05*(i++),x:sx,y:sy}); s.dead=true; } for(const o of G.ents) if(o.t==='sonde22'&&!o.dead) partDie22(o,null,false); loot22(x,y-10,'seelemacht22'); G.flags.mech22.zer=1; }
   else if(e.t==='stahlschaedel22'){ for(const h of e.hands||[]) if(!h.dead) partDie22(h,null,true); loot22(x,y,'seeleschreck22'); G.flags.mech22.st=1; }
   else { const o=e.tw22; if(o&&!o.dead){ G.boss=o; o.ph20=Math.max(o.ph20||1,2); msg(`${MOBS[e.t].n} ist zerstört! ${MOBS[o.t].n} rast vor Wut!`,'#ff8a80'); if(typeof banner20==='function') banner20('Noch einer!',MOBS[o.t].n+' kämpft allein weiter – schneller und wütender.','#ff6a5a'); return; } loot22(x,y,'seelesicht22'); G.flags.mech22.zw=1; G.flags.boss_zwillinge22=true; }
-  const f=G.flags.mech22; if(f.zer&&f.zw&&f.st&&!f.all){ f.all=1; setTimeout(()=>{ if(typeof banner20==='function') banner20('Alle mechanischen Bosse besiegt!','Am Amboss wartet heilige Ausrüstung – aus Heiligbarren und Seelen.','#ffd54f'); sfx('level'); },3500); } }
+  const f=G.flags.mech22; if(f.zer&&f.zw&&f.st&&!f.all){ f.all=1; setTimeout(()=>{ if(typeof banner20==='function') banner20('Alle Schrott-Bosse besiegt!','Am Amboss wartet heilige Ausrüstung – aus Heiligbarren und Seelen.','#ffd54f'); sfx('level'); },3500); } }
 // ---------- Zeichnen ----------
 function dimg22(k,x,y,ang,flip,sc,alpha){ const im=M22.img[k]; if(!im||!im.complete||!im.width) return; const w=im.width*(sc||1), h=im.height*(sc||1); ctx.save(); ctx.translate(x,y); if(ang) ctx.rotate(ang); if(flip) ctx.scale(1,-1); if(alpha!=null) ctx.globalAlpha=alpha; ctx.drawImage(im,-w/2,-h/2,w,h); ctx.restore(); }
 function flash22(k,x,y,ang,flip,sc,a){ ctx.save(); ctx.globalCompositeOperation='lighter'; dimg22(k,x,y,ang,flip,sc,a); ctx.restore(); }
 function drawMech22(e,ox,oy){ const cx=e.x+e.w/2+ox, cy=e.y+e.h/2+oy; const hit=e.hurtT>0;
   if(e.t==='zerglied22'){ const k=e.tail?'zer_schwanz':'zer_glied'; const flip=Math.cos(e.ang||0)<0; dimg22(k,cx,cy,e.ang||0,flip,1); if(hit) flash22(k,cx,cy,e.ang||0,flip,1,0.45); return; }
   if(e.t==='zerstoerer22'){ const flip=Math.cos(e.ang||0)<0; dimg22('zer_kopf',cx,cy,e.ang||0,flip,1); if(hit||e.inv20>0) flash22('zer_kopf',cx,cy,e.ang||0,flip,1,0.5); return; }
+  if(e.t==='sonde22'&&M22.img.sonde&&M22.img.sonde.complete&&M22.img.sonde.width){ const P=G.player; const fl=P?(P.x<e.x):false; dimg22('sonde',cx,cy+Math.sin(G.clock*6+e.x*0.1)*1.5,Math.sin(G.clock*4+e.x)*0.08,fl,1); if(hit) flash22('sonde',cx,cy,0,fl,1,0.5); return; }
   if(e.t==='sonde22'){ const a=G.clock*3+e.x*0.01; ctx.save(); ctx.translate(cx,cy); ctx.fillStyle='#1a1a20'; ctx.beginPath(); ctx.arc(0,0,9.5,0,7); ctx.fill(); ctx.fillStyle='#5a5e68'; ctx.beginPath(); ctx.arc(0,0,8,0,7); ctx.fill(); ctx.fillStyle='#8a8f9a'; ctx.beginPath(); ctx.arc(-2,-2,4.5,0,7); ctx.fill();
     for(let i=0;i<4;i++){ const b=a+i*Math.PI/2; ctx.fillStyle='#3a3e46'; ctx.fillRect(Math.cos(b)*9-1.5,Math.sin(b)*9-1.5,3,3); } const ea=Math.atan2(G.player.y-e.y,G.player.x-e.x); ctx.fillStyle='#ff2a2a'; ctx.beginPath(); ctx.arc(Math.cos(ea)*3,Math.sin(ea)*3,2.6,0,7); ctx.fill(); ctx.fillStyle='#fff'; ctx.fillRect(Math.cos(ea)*3-1,Math.sin(ea)*3-1,1,1); if(hit){ ctx.globalCompositeOperation='lighter'; ctx.fillStyle='rgba(255,255,255,0.5)'; ctx.beginPath(); ctx.arc(0,0,9,0,7); ctx.fill(); } ctx.restore(); return; }
   if(MOBS[e.t].mech22==='zw'){ const ret=e.t==='retinazer22'; const k=ret?(e.p2?'zw_ret2':'zw_ret'):(e.p2?'zw_spa2':'zw_spa'); const f=e.face||0; const flip=Math.cos(f)<0; const sc=e.p2&&!ret?0.95:1;
@@ -200,12 +201,12 @@ const _drawLight22=drawLight; drawLight=function(v){ const r=_drawLight22.apply(
     ctx.save(); ctx.globalCompositeOperation='lighter';
     for(const e of G.ents){ if(e.dead||e.kind!=='mob') continue; const d=MOBS[e.t]; if(!d||!(d.mech22||d.part22)) continue; const x=e.x+e.w/2+ox, y=e.y+e.h/2+oy; if(x<-120||x>G.VW+120||y<-120||y>G.VH+120) continue;
       if(e.t==='zerglied22'){ glow22(x,y,10,'rgba(255,60,40,1)',e.flash22>0?0.9:0.25); }
-      else if(e.t==='zerstoerer22'){ const a=e.ang||0; glow22(x+Math.cos(a)*14,y+Math.sin(a)*14,22,'rgba(255,50,30,1)',0.55); }
-      else if(e.t==='sonde22') glow22(x,y,12,'rgba(255,60,40,1)',0.6);
-      else if(d.mech22==='zw'){ const f=e.face||0; glow22(x+Math.cos(f)*18,y+Math.sin(f)*18,26,e.t==='retinazer22'?'rgba(255,60,40,1)':'rgba(80,255,60,1)',0.5); }
+      else if(e.t==='zerstoerer22'){ const a=e.ang||0; glow22(x+Math.cos(a)*34,y+Math.sin(a)*34,20,'rgba(255,210,90,1)',0.5); }
+      else if(e.t==='sonde22') glow22(x+((G.player&&G.player.x<e.x)?-8:8),y+2,7,'rgba(255,60,40,1)',0.5);
+      else if(d.mech22==='zw'){ const f=e.face||0; glow22(x+Math.cos(f)*9,y+Math.sin(f)*9,22,e.t==='retinazer22'?'rgba(255,60,40,1)':'rgba(80,255,60,1)',0.5); }
       else if(e.t==='stahlschaedel22'){ const a=e.spinA||0; for(const s of [-1,1]){ const ex=x+Math.cos(a)*s*13-Math.sin(a)*(-6), ey=y+Math.sin(a)*s*13+Math.cos(a)*(-6); glow22(ex,ey,16,'rgba(255,40,30,1)',0.75); } }
-      else if(e.t==='golem22'){ glow22(x,y,30,'rgba(255,170,40,1)',0.45+0.15*Math.sin(G.clock*4)); if(e.fh){ const hx=e.fh.x+ox, hy=e.fh.y+oy; for(const q of [-1,1]) glow22(hx+q*12,hy-2,12,'rgba(255,190,40,1)',0.8); } }
-      else if(e.t==='golemkopf22'){ for(const q of [-1,1]) glow22(x+q*13,y-3,12,'rgba(255,190,40,1)',0.8); }
+      else if(e.t==='golem22'){ glow22(x,y-31,22,'rgba(255,150,30,1)',0.5+0.25*Math.max(0,Math.sin(G.clock*6))); if(e.fh){ const hx=e.fh.x+ox, hy=e.fh.y+oy; for(const q of [-1,1]) glow22(hx+q*8,hy-5,10,'rgba(255,190,40,1)',0.8); } }
+      else if(e.t==='golemkopf22'){ for(const q of [-1,1]) glow22(x+q*9,y-6,10,'rgba(255,190,40,1)',0.8); }
       else if(e.t==='stahlhand22'&&e.hk==='laser') glow22(x+Math.cos(e.aim||0)*16,y+Math.sin(e.aim||0)*16,12,'rgba(255,60,40,1)',0.5); }
     ctx.restore(); drawMp22(ox,oy); }catch(err){ if(!M22.gerr){ M22.gerr=1; console.warn(err); } } return r; };
 // Licht in der Lichtkarte (damit Gegner auch in Höhlen/Nacht sichtbar sind)
@@ -217,36 +218,36 @@ const _update22c=update; update=function(dt){ _update22c(dt); try{ const s=G.tim
       for(const f of M22.fx){ f.t-=s; if(f.t<=0){ f.done=1; for(let i=0;i<14;i++){ const a=Math.random()*Math.PI*2, v=50+Math.random()*200; G.parts.push({x:f.x,y:f.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-50,life:0.5+Math.random()*0.4,col:['#ffd54f','#ff7a20','#8a8f9a','#2a2a30'][i%4],sz:2,light:0.7}); } if(Math.random()<0.3) sfx('boom'); G.cam.shake=Math.max(G.cam.shake||0,4); } } M22.fx=M22.fx.filter(f=>!f.done); }
     twinBar22(); }catch(e){} };
 function twinBar22(){ const b=G.boss; if(b&&!b.dead&&MOBS[b.t]&&MOBS[b.t].mech22==='zw'){ const o=b.tw22; const hp=Math.max(0,b.hp)+(o&&!o.dead?Math.max(0,o.hp):0), mx=b.maxhp+(o?o.maxhp:0); const f=hp/mx; const el=document.getElementById('bosshp'); if(el){ const i=el.querySelector('i'); if(i) i.style.width=(f*100)+'%'; const c=el.querySelector('b.chip20'); if(c&&parseFloat(c.style.width)<f*100) c.style.width=(f*100)+'%'; }
-      const nm=document.getElementById('bossname'); const ph=b.ph20||1; const k='zw|'+ph; if(nm&&(nm.dataset.k22!==k||!nm.querySelector('.zw22'))){ nm.dataset.k22=k; nm.dataset.k=MOBS[b.t].n+'|'+ph; nm.innerHTML=`<span class="zw22">Die Zwillinge</span><span class="ph20">${'◆'.repeat(ph)}${'◇'.repeat(3-ph)}</span>`; } const t=document.getElementById('bosstxt'); if(t) t.textContent=Math.ceil(hp)+' / '+mx; } }
+      const nm=document.getElementById('bossname'); const ph=b.ph20||1; const k='zw|'+ph; if(nm&&(nm.dataset.k22!==k||!nm.querySelector('.zw22'))){ nm.dataset.k22=k; nm.dataset.k=MOBS[b.t].n+'|'+ph; nm.innerHTML=`<span class="zw22">Die Glotzzwillinge</span><span class="ph20">${'◆'.repeat(ph)}${'◇'.repeat(3-ph)}</span>`; } const t=document.getElementById('bosstxt'); if(t) t.textContent=Math.ceil(hp)+' / '+mx; } }
 const _hud22=UI.hud; UI.hud=function(dt){ const r=_hud22.apply(UI,arguments); try{ if(G.boss&&!G.boss.dead&&G.boss.b20){ bossUI20(0); twinBar22(); } }catch(e){} return r; };
 // Laden: laufende Bosskämpfe werden nicht gespeichert
 const _loadGame22b=loadGame; loadGame=function(){ const r=_loadGame22b.apply(this,arguments); try{ G.mp22=[]; M22.fx=[]; }catch(e){} return r; };
 const _newGame22b=newGame; newGame=function(){ const r=_newGame22b.apply(this,arguments); try{ G.mp22=[]; M22.fx=[]; }catch(e){} return r; };
 // ---------- Der Golem im Dschungeltempel (Sonnenbatterie am Tempel benutzen) ----------
-I('sonnenbatterie22',{n:'Sonnenbatterie',type:'summon',st:5,ic:'offering',col:'#ffb020',mech22:'go',d:'Im Dschungeltempel benutzen (Hardmode): weckt den Golem.'});
-I('golemfaust22',{n:'Golemfaust',type:'weapon',st:1,ic:'sword',col:'#c08040',dmg:92,rate:0.42,reach:4,kb:1,d:'Schlägt mit der Wucht eines Steinbruchs.'});
-I('sonnenstein22',{n:'Sonnenstein',type:'armor',st:1,slot:'acc',ic:'ring',col:'#ffb020',def:6,d:'Zubehör: +6 Verteidigung. Warm wie Mittagssonne.'});
+I('sonnenbatterie22',{n:'Baustellenleuchte',type:'summon',st:5,ic:'offering',col:'#ffb020',mech22:'go',d:'Im Dschungeltempel benutzen (Hardmode): weckt Beton-Bodo.'});
+I('golemfaust22',{n:'Bodos Faust',type:'weapon',st:1,ic:'sword',col:'#c08040',dmg:92,rate:0.42,reach:4,kb:1,d:'Schlägt mit der Wucht eines Betonmischers.'});
+I('sonnenstein22',{n:'Warnblinker',type:'armor',st:1,slot:'acc',ic:'ring',col:'#ffb020',def:6,d:'Zubehör: +6 Verteidigung. Blinkt beruhigend orange.'});
 I('picksaege22',{n:'Spitzsäge',type:'tool',st:1,ic:'pick',col:'#c08040',tool:{pick:20,axe:7,hand:3},dmg:38,rate:0.15,reach:5,d:'Das beste Werkzeug: Spitzhacke und Axt in einem.'});
 RECIPES.push({o:'sonnenbatterie22',i:{echsenei21:1,heiligbarren22:4,tempelziegel21:10},at:'amboss'});
 try{ (LOOT.tempel21=LOOT.tempel21||[]).push(['sonnenbatterie22',1,1,0.4]); }catch(e){}
 Object.assign(MOBS,{
- golem22:{n:'Der Golem',hp:14000,spd:200,dmg:52,w:72,h:74,xp:4000,boss:true,mech22:'go',col:'#c08040',bestB21:'Boss · Dschungeltempel'},
- golemkopf22:{n:'Golemkopf',hp:4000,spd:0,dmg:40,w:50,h:42,xp:500,boss:true,part22:true},
- golemfaust_e22:{n:'Golemfaust',hp:2200,spd:0,dmg:46,w:30,h:30,xp:200,boss:true,part22:true}});
-BOSS20.cfg.golem22={s:1,hp:1,title:'DER GOLEM',sub:'Der Tempel erwacht – und er ist wütend'};
+ golem22:{n:'Beton-Bodo',hp:14000,spd:200,dmg:52,w:72,h:74,xp:4000,boss:true,mech22:'go',col:'#c08040',bestB21:'Boss · Dschungeltempel'},
+ golemkopf22:{n:'Bodos Kopf',hp:4000,spd:0,dmg:40,w:50,h:42,xp:500,boss:true,part22:true},
+ golemfaust_e22:{n:'Bodos Faust',hp:2200,spd:0,dmg:46,w:30,h:30,xp:200,boss:true,part22:true}});
+BOSS20.cfg.golem22={s:1,hp:1,title:'BETON-BODO',sub:'Der Polier des Tempels – und er hat schlechte Laune'};
 try{ if(ART.crea) ART.crea.golem22=[BART22.go_kopf]; BIMG21.golem22=BART22.go_kopf; }catch(e){}
 const _summon22go=summon; summon=function(id){ const d=ITEMS[id]; if(!d||d.mech22!=='go') return _summon22go.apply(this,arguments); const P=G.player; const px=Math.floor((P.x+P.w/2)/T), py=Math.floor((P.y+P.h/2)/T);
-  if(G.boss&&!G.boss.dead){ msg('Ein Boss ist schon da!'); return; } if(!G.flags.hard21){ msg('Die Batterie bleibt kalt. Erst im Hardmode.','#ff8a80'); return; } if(zoneAt21(px,py)!=='tempel'){ msg('Die Sonnenbatterie wirkt nur im Dschungeltempel.','#ff8a80'); return; }
+  if(G.boss&&!G.boss.dead){ msg('Ein Boss ist schon da!'); return; } if(!G.flags.hard21){ msg('Die Leuchte bleibt dunkel. Erst im Hardmode.','#ff8a80'); return; } if(zoneAt21(px,py)!=='tempel'){ msg('Die Baustellenleuchte wirkt nur im Dschungeltempel.','#ff8a80'); return; }
   removeItem(id,1); const e=makeMob('golem22',px+(P.dir>0?8:-8),py,{boss:true}); e.x=Math.max(e.x,0); const hd=makeMob('golemkopf22',0,0,{boss:true,b20:1}); hd.golem=e; e.head=hd; hd.cx=e.x+e.w/2; hd.cy=e.y-14; hd.x=hd.cx-hd.w/2; hd.y=hd.cy-hd.h/2; e.fists=[]; for(const s of [-1,1]){ const f=makeMob('golemfaust_e22',0,0,{boss:true,b20:1}); f.golem=e; f.side=s; f.cx=e.x+e.w/2+s*50; f.cy=e.y+e.h*0.45; f.st22='idle'; f.t22=1.5+(s>0?1:0); f.x=f.cx-f.w/2; f.y=f.cy-f.h/2; f.sx=f.cx; f.sy=f.cy; e.fists.push(f); }
-  G.ents.push(e.fists[0],e,hd,e.fists[1]); bossStart22(e); sfx('thud'); msg('Steine knirschen. Der Golem erwacht!','#ff1744'); };
+  G.ents.push(e.fists[0],e,hd,e.fists[1]); bossStart22(e); sfx('thud'); msg('Beton knirscht. Beton-Bodo erwacht!','#ff1744'); };
 function goUpdate(e,dt){ const [tx,ty]=pc22(); const P=G.player; const cx=e.x+e.w/2;
-  if(P.dead||Math.hypot(tx-cx,ty-e.y)>90*T){ if(!e.flee22){ e.flee22=1; msg('Der Golem erstarrt wieder zu Stein …','#ff8a80'); } vanish22(e); for(const f of e.fists||[]) f.dead=true; if(e.head) e.head.dead=true; return; }
+  if(P.dead||Math.hypot(tx-cx,ty-e.y)>90*T){ if(!e.flee22){ e.flee22=1; msg('Beton-Bodo macht Feierabend …','#ff8a80'); } vanish22(e); for(const f of e.fists||[]) f.dead=true; if(e.head) e.head.dead=true; return; }
   phase22(e); const ph=e.ph20||1; e.vy=Math.min((e.vy||0)+GRAV*dt,600); const wasAir=!!e.air22; e.jt=(e.jt==null?2:e.jt)-dt*(ph>=3?1.4:1);
   if(!e.air22&&e.jt<=0){ e.jt=2.2; const dx=tx-cx; e.vx=Math.max(-260,Math.min(260,dx*1.1)); e.vy=dx===0?-420:-(ph>=2?520:440); e.air22=true; sfx('woodthud'); }
   const ox=e.x, oy=e.y; moveBody(e,dt); const onG=e.onGround||(e.y===oy&&e.vy>=0&&TILES[tget(Math.floor(cx/T),Math.floor((e.y+e.h+2)/T))].s); if(onG&&e.vy>=0){ if(e.air22){ e.air22=false; e.vx=0; G.cam.shake=Math.max(G.cam.shake||0,10); sfx('thud'); partBurst(cx,e.y+e.h,'#8a6a40',26,240); if(ph>=3) for(const d of [-1,1]) eproj20({x:cx+d*e.w*0.45,y:e.y+e.h-7,vx:d*340,vy:0,dmg:20,type:'wave20',life:1.5,light:0.3}); } e.vx*=0.8; }
   e.dir=tx>cx?1:-1; touch22(e,MOBS[e.t].dmg*(e.air22?1.2:1),dt);
   // freier Kopf nach Zerstörung des Kopfes
-  if(e.head&&e.head.dead&&!e.free22){ e.free22=1; if(typeof banner20==='function') banner20('Der Kopf löst sich!','Der Golemkopf fliegt frei und feuert aus allen Rohren.','#ff6a5a'); sfx('roar'); e.fh={x:cx,y:e.y-30,vx:0,vy:-120,t:1}; } }
+  if(e.head&&e.head.dead&&!e.free22){ e.free22=1; if(typeof banner20==='function') banner20('Der Kopf löst sich!','Bodos Kopf fliegt frei und feuert aus allen Rohren.','#ff6a5a'); sfx('roar'); e.fh={x:cx,y:e.y-30,vx:0,vy:-120,t:1}; } }
 function goHead(h,dt){ const e=h.golem; if(!e||e.dead){ partDie22(h,null,true); return; } const [tx,ty]=pc22(); h.cx=e.x+e.w/2; h.cy=e.y-14+Math.sin(G.clock*2)*1.5; h.x=h.cx-h.w/2; h.y=h.cy-h.h/2;
   h.ft=(h.ft==null?2:h.ft)-dt*((e.ph20||1)>=2?1.3:1); if(h.ft<=0){ h.ft=2.4; const a=Math.atan2(ty-h.cy,tx-h.cx); mp22({k:'feuer',x:h.cx,y:h.cy+6,vx:Math.cos(a)*280,vy:Math.sin(a)*280,dmg:28,life:3,r:6,col22:'o'}); sfx('fire'); }
   if((e.ph20||1)>=2){ h.lt=(h.lt==null?1:h.lt)-dt; if(h.lt<=0){ h.lt=3; for(const s of [-1,1]) laser22(h.cx+s*10,h.cy-4,tx,ty,480,22,0.03); sfx('zap'); } } }

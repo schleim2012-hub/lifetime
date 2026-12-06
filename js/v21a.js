@@ -83,8 +83,8 @@ LOOT.tempel21=[['sonnenscheibe21',1,1,.35],['echsenei21',1,1,.2],['kronkorken',6
 // ---------- Gegner ----------
 Object.assign(MOBS,{
  knochenwache:{n:'Knochenwache',hp:110,spd:62,dmg:22,w:16,h:42,xp:40,zombie:true,pete:true,drop:[['knochen',2],['kronkorken',4]],bestB21:'Verlies'},
- mumie:{n:'Mumie',hp:130,spd:44,dmg:24,w:16,h:42,xp:45,zombie:true,pete:true,drop:[['stoff',2],['kronkorken',5]],bestB21:'Pyramide'},
- echsenkrieger:{n:'Echsenkrieger',hp:220,spd:78,dmg:34,w:16,h:44,xp:90,pete:true,drop:[['kronkorken',10]],bestB21:'Tempel'},
+ mumie:{n:'Klopapier-Mumie',hp:130,spd:44,dmg:24,w:16,h:42,xp:45,zombie:true,pete:true,drop:[['stoff',2],['kronkorken',5]],bestB21:'Pyramide'},
+ echsenkrieger:{n:'Echsen-Ede',hp:220,spd:78,dmg:34,w:16,h:44,xp:90,pete:true,drop:[['kronkorken',10]],bestB21:'Tempel'},
  seelenfresser:{n:'Seelenfresser',hp:70,spd:80,dmg:20,w:26,h:24,xp:30,fly:true,pete:true,drop:[['fauleschuppe21',1]],bestB21:'Verderbnis'},
  kuerbiskopf:{n:'Kürbiskopf',hp:160,spd:66,dmg:28,w:16,h:44,xp:60,zombie:true,pete:true,drop:[['kuerbis21',1]],bestB21:'Kürbismond'},
  frostmann:{n:'Frostmann',hp:180,spd:58,dmg:30,w:18,h:40,xp:70,pete:true,drop:[['eiskristall',1]],bestB21:'Frostmond'},
