@@ -1,0 +1,1 @@
+module.exports=async()=>{ await ev(()=>{ NG20.mode='normal'; }); await startGame(); await ev(()=>{ startHard21(); }); await p.waitForTimeout(500); await startGame(); await log('flags',()=>({hard:!!G.flags.hard21,hall:!!G.w.feat.hall22,mech:G.flags.mech22||null,keys:Object.keys(G.flags).length})); };

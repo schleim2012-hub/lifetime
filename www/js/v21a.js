@@ -101,7 +101,7 @@ function groundY21(x){ const w=G.w; x=Math.max(0,Math.min(w.W-1,x|0)); let y=0;
 function S21(){ const w=G.w; return {set:(x,y,t)=>{ if(x>=0&&y>=0&&x<w.W&&y<w.H) w.tiles[y*w.W+x]=t; }, bg:(x,y,b)=>{ if(x>=0&&y>=0&&x<w.W&&y<w.H) w.bg[y*w.W+x]=b; }}; }
 function box21(x0,y0,x1,y1,wallT,bgW,th){ const S=S21(); th=th||2; for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){ const edge=x<x0+th||x>x1-th||y<y0+th||y>y1-th; S.set(x,y,edge?wallT:0); S.bg(x,y,bgW); } }
 function chest21(t,x,y){ S21().set(x,y,t); }
-function genDungeon21(){ const w=G.w, W=w.W; const left=w.spawn.x>W/2; let ex=Math.round(w.spawn.x+(left?-520:520)); for(let i=0;i<300;i++){ const b=biomeAt(ex); if(b!=='wueste'&&b!=='stadt'&&free21(ex-70,ex+70)&&ex>150&&ex<W-150) break; ex+=(left?-1:1)*(i%2?-1:1)*0+(left?-8:8); } const gy=groundY21(ex); const S=S21();
+function genDungeon21(){ const w=G.w, W=w.W; const left=w.spawn.x>W/2; const okD=x=>{ const b=biomeAt(x); return b!=='wueste'&&b!=='stadt'&&free21(x-70,x+70)&&x>150&&x<W-150; }; let ex=null; for(const dir of [left?-1:1,left?1:-1]){ for(let d=520;d<W;d+=8){ const x=Math.round(w.spawn.x+dir*d); if(x<150||x>W-150) break; if(okD(x)){ ex=x; break; } } if(ex!=null) break; } if(ex==null) ex=Math.round(Math.max(150,Math.min(W-150,w.spawn.x+(left?-520:520)))); const gy=groundY21(ex); const S=S21();
   // Eingangsturm
   box21(ex-6,gy-11,ex+6,gy,223,15,2); for(let y=gy-9;y<gy;y++) for(let x=ex-4;x<=ex+4;x++) S.set(x,y,0);
   for(let x=ex-7;x<=ex+7;x++){ S.set(x,gy-12,223); } for(let x=ex-7;x<=ex+7;x+=2) S.set(x,gy-13,223);

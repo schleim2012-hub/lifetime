@@ -1,0 +1,1 @@
+module.exports=async()=>{ await startGame(); await p.waitForTimeout(800); await log('st',()=>({dead:G.player.dead,hp:G.player.hp,state:G.state,touches:typeof touches==='object'?Object.keys(touches).length:-1,deadT:G.player.deadT,respawn:G.respawnT})); };

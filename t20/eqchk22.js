@@ -1,0 +1,3 @@
+module.exports=async()=>{ await startGame(); await ev(()=>UI.open('inv')); await p.waitForTimeout(400);
+ console.log('eq',JSON.stringify(await ev(()=>{ const r=[...document.querySelectorAll('.eqslot')].map(e=>{const b=e.getBoundingClientRect(); return [Math.round(b.top),Math.round(b.height)];}); const st=document.querySelector('.eqstats'); const sb=st&&st.getBoundingClientRect(); const par=st&&st.closest('.eqcol'); const pb=par.parentElement.getBoundingClientRect(); return {r,stats:sb&&[Math.round(sb.top),Math.round(sb.bottom)],pane:[Math.round(pb.top),Math.round(pb.bottom)],mb:getComputedStyle(document.querySelector('.eqslot')).marginBottom}; })));
+ await shot('eqchk22'); };

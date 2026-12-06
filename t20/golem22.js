@@ -1,0 +1,14 @@
+const S='/workspace/lifetime/shots/v22/';
+module.exports=async()=>{ await ev(()=>{ NG20.mode='normal'; NG20.size='mittel'; }); await startGame();
+ await log('tp',()=>{ G.flags.hard21=1; G.flags.farMsg=true; const s=G.w.feat.str21.find(o=>o.k==='tempel'); const P=G.player; for(let y=s.y1;y>s.y0;y--) for(let x=s.x0+10;x<s.x1-10;x++){ if(bget(x,y)===17&&tget(x,y)===0&&tget(x,y-1)===0&&tget(x,y-2)===0&&tget(x,y-5)===0&&tget(x+6,y)===0&&tget(x-6,y)===0&&TILES[tget(x,y+1)].s){ P.x=x*T; P.y=(y-2)*T; P.vx=P.vy=0; G.ents=G.ents.filter(e=>e.kind!=='mob'); window._hp=setInterval(()=>{ if(G.player.hp<G.player.maxhp*0.6) G.player.hp=G.player.maxhp; },200); return {x,y,s}; } } return null; });
+ await p.waitForTimeout(1500);
+ await log('sum',()=>{ addItem('sonnenbatterie22',1); summon('sonnenbatterie22'); return G.boss&&G.boss.t; });
+ await p.waitForTimeout(4000); await p.screenshot({path:S+'golem_1.png'});
+ await p.waitForTimeout(2500); await p.screenshot({path:S+'golem_1b.png'});
+ await log('head',()=>{ const h=G.ents.find(e=>e.t==='golemkopf22'); hurtMob(h,99999,G.player,0); G.boss.hp=G.boss.maxhp*0.3; return {free:G.boss.free22}; });
+ await p.waitForTimeout(3000); await p.screenshot({path:S+'golem_2.png'});
+ await log('kill',()=>{ killMob(G.boss,G.player); return {boss:!!G.boss,drops:G.drops.map(d=>d.id+':'+d.n).join(','),parts:G.ents.filter(e=>!e.dead&&MOBS[e.t]&&MOBS[e.t].part22).length}; });
+ await p.waitForTimeout(1000); await p.screenshot({path:S+'golem_tod.png'});
+ await log('life',()=>{ const f=G.w.feat; let n=0; for(let i=0;i<G.w.tiles.length;i++) if(G.w.tiles[i]===241) n++; const P=G.player; const b=maxHp(); P.inv[0]={id:'lebenskristall22',n:2}; P.sel=0; useHeld(0.1,null,null,true); return {lk:f.lk22,tiles:n,before:b,after:maxHp(),lf:f.lf22}; });
+ await ev(()=>clearInterval(window._hp));
+};

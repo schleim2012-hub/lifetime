@@ -1,0 +1,14 @@
+const S='/workspace/lifetime/shots/v22/';
+module.exports=async()=>{ await ev(()=>{ NG20.mode='normal'; NG20.size='mittel'; }); await startGame();
+ await log('start',()=>{ G.time=0.3; startHard21(); const h=G.w.feat.hall22; return {h,hard:G.flags.hard21,str:G.w.feat.str21.map(s=>s.k+':'+s.x0+'-'+s.x1)}; });
+ await p.waitForTimeout(3000);
+ await log('tp',()=>{ const h=G.w.feat.hall22; const P=G.player; const x=Math.round((h.x0+h.x1)/2); P.x=x*T; P.y=(groundY21(x)-3)*T; P.vx=P.vy=0; G.ents=G.ents.filter(e=>e.kind!=='mob'); G.cam.x=P.x-G.VW/2; G.cam.y=P.y-G.VH/2; P.inv_t=0; G.msgs=[]; return {x,trees:Object.entries(G.w.feat.tree10).filter(([k,v])=>v==='P'||v==='V').length}; });
+ await p.waitForTimeout(3500); await p.screenshot({path:S+'heiligtum_tag.png'});
+ await ev(()=>{ const P=G.player; const x=Math.floor(P.x/T); const a=makeMob('einhorn',x+5,groundY21(x+5)-1); const b=makeMob('fee',x-4,groundY21(x-4)-5); a.sleep=b.sleep=false; G.ents.push(a,b); P.inv_t=0; });
+ await p.waitForTimeout(1200); await p.screenshot({path:S+'heiligtum_gegner.png'});
+ await ev(()=>{ G.time=0.75; G.player.hp=G.player.maxhp; }); await p.waitForTimeout(2500); await p.screenshot({path:S+'heiligtum_nacht.png'});
+ await log('cave',()=>{ const h=G.w.feat.hall22; const P=G.player; for(let x=h.x0;x<=h.x1;x++){ const s=groundY21(x); for(let y=s+10;y<s+50;y++){ if(tget(x,y)===240&&tget(x,y-1)===0&&tget(x,y-2)===0){ P.x=x*T; P.y=(y-3)*T; P.vx=P.vy=0; G.ents=G.ents.filter(e=>e.kind!=='mob'); G.time=0.3; return {x,y}; } } } return null; });
+ await p.waitForTimeout(2500); await p.screenshot({path:S+'kristallhoehle.png'});
+ await log('corrtrees',()=>{ const c=G.w.feat.corr21; if(!c) return null; const TR=G.w.feat.tree10; const xs=Object.keys(TR).map(Number).filter(x=>x>=c.x0&&x<=c.x1); const P=G.player; const x=xs.length?xs[xs.length>>1]:Math.round((c.x0+c.x1)/2); P.x=(x-6)*T; P.y=(groundY21(x-6)-3)*T; P.vx=P.vy=0; G.ents=G.ents.filter(e=>e.kind!=='mob'); G.time=0.3; return {n:xs.length,kinds:xs.map(x=>TR[x]).join('')}; });
+ await p.waitForTimeout(3000); await p.screenshot({path:S+'verderbnis_baeume.png'});
+};

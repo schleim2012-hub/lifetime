@@ -42,3 +42,13 @@ Legende: [x] vorhanden/neu in 2.0 · [~] teilweise · [ ] offen
 - [x] Vollbildkarte
 - [x] Magie mit Stäben und Funkenenergie (seit 0.8)
 - [ ] Echte Verderbnis-Bäume, Hallow, Mechanische Bosse (offen)
+
+## 2.2
+- [x] Heiligtum (Hallow): Perlgras/Perlstein/Perlsand/Perlsteinwand, Kristallsplitter, Kristallhöhlen, Einhorn + Fee, Ausbreitung im Hardmode, Heilwasser, Seelen des Lichts/der Nacht
+- [x] Echte Bäume in Verderbnis (Ebenholz) und Heiligtum (Perlholz)
+- [x] Mechanische Bosse: Zerstörer (Segmente + Sonden), Die Zwillinge (Retinazer/Spazmatism mit Verwandlung), Stahlschädel (4 Hände) – Beschwörungen, 3 Phasen, Lebensbalken, Beute (Heiligbarren, Seelen, Heilig-Ausrüstung)
+- [x] Golem im Dschungeltempel (Sonnenbatterie) mit Kopf/Fäusten und freiem Kopf
+- [x] Lebenskristalle (+20, bis 10) und Lebensfrüchte (+5, bis 20)
+- [x] Doppelsprung für Sandsturm-Flasche/Feenflügel (war in 2.1 nicht umgesetzt)
+- [ ] Noch offen: eigenes Dschungel-Biom an der Oberfläche, Plantera, Lorenschienen, Mondherr
+- Hinweis Audio: ElevenLabs-Connector bietet in diesem Workspace keine Audio-Erzeugung (Flow-Knoten nur Bild/Sandbox/Dubbing); 2 Versuche Bertas Stimme + 1 je Musik fehlgeschlagen, kein Umweg über API-Key.

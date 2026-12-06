@@ -51,3 +51,17 @@ SFX Runde 3 Gen-IDs: zap qGnDxXEXYCeqgCniVpUg, amb_cave P5CccurMrs08m2JbasWV, am
 - [!] ElevenLabs: Titel-/Tagmusik (3. Versuch) und Berta-Stimme (2. Versuch) erneut „failed“. Ursache: Der Workspace bietet aktuell keine Audio-Knoten (nur Bild/Sandbox/Dubbing). Konto-Abfrage verlangt neue Berechtigung (user_read). Nicht weiter versucht (Regel max. 2–3 Versuche).
 - Tests: t20/str21, feat21, mobs21, slope21, map21, ui21, save21, sc21, dlg21 + alle alten (hof, sky, depth, wire, extra, kuh2, kuh3, menu, world, boss, hud, ids, pad, fps, aud): errs []. Screenshots shots/v21/.
 - [x] 2.1 (vc18) deployt 06.12.2026 18:55 (Berlin): sha256 cac6abfe7d0918e20b7cba629c47b68d775fdc16d109d202d0335f0a06081d3f, 52,65 MB, Tag v2.1, gh-pages 055e938
+- 2.2 ElevenLabs (Flow oDGPwUffrICYVqjGi0u8): Berta-TTS kOEpe7iTBioR56D0fWPW (eleven_v4, Lotte), Titel 3AJRQQFO20N8yhthgHkt, Tag t8mqz5aJUbsv8NkY9pOC (je 1. Versuch der neuen Runde)
+  → Ergebnis: alle drei „failed“; Berta 2. Versuch (eleven_multilingual_v2, eQe7G8p65w889RsGpb6j) ebenfalls „failed“. creative_get_flow_node_types: nur image-generation, sandbox, dubbing-video → keine Audio-Erzeugung verfügbar. Kein Umweg über API-Key. Spiel nutzt weiter die vorhandenen Musik-/Sounddateien.
+
+## 2.2 (vc19) – 06.12.2026
+- [x] v22a.js: Heiligtum (Perlgras/-stein/-sand, Perlsteinwand, Kristallsplitter mit Licht, Kristallhöhlen), Einhorn + Fee (KI-Sprites, art-src/v22/make22.py), Ausbreitung im Hardmode, Heilwasser (läutert Verderbnis), Seelen Licht/Nacht, Einhornlanze, Kristallklinge, Feenflügel; Platzierung gegenüber der Verderbnis, meidet Städte/Bauwerke; Migration alter Hardmode-Spielstände.
+- [x] Bäume: Ebenholz (Verderbnis) und Perlholz (Heiligtum), Stammtönung im Chunk-Cache, Haine bei Generierung + Migration.
+- [x] Doppelsprung (Sandsturm-Flasche/Feenflügel) jetzt echt (2.1-Fehler). Lebenskristalle/-früchte in Höhlen.
+- [x] v22b.js: Zerstörer, Die Zwillinge, Stahlschädel (Beschwörung nur nachts im Hardmode, 3 Phasen, Intro-Karte, Lebensbalken inkl. Zwillings-Gesamtbalken, Flucht bei Tag, Beute Heiligbarren/Seelen der Macht/Sicht/Schrecken, Heilig-Ausrüstung); Golem im Tempel (Sonnenbatterie). Boss-Sprites art-src/v22/make22b.py.
+- [x] v22d.js: Treffer-Stopp, Lande-/Laufstaub, Stauchen, Todesring, Vibration Handy + Controller (Option), VIBRATE-Recht.
+- [x] Fehler behoben: Phasen-Rauten verschwanden (UI.hud), Verlies konnte Verderbnis überlappen, Boss-Labels über Segmenten.
+- Tests: hall22, mech22, fight22, golem22, save22, pol22 + alle alten Suiten: errs []. (pad-„latenz fail“ nur wenn direkt nach kuh – identisch in 2.1, Testreihenfolge.)
+- Performance: Frametime wie 2.1 (≈32–34 ms bei 4× CPU-Drossel).
+- [x] Nachtrag 2.2: Ausrüstungsplätze mit Silhouetten (Kopf/Brust/Beine/Füße/Zubehör) und einzeiligen Beschriftungen (vorher graue Kästen, „ZUBEHÖR 2“ umgebrochen); Heiligtum hält Abstand zur Verderbnis; Heiligtum entsteht zuverlässig, sobald Hardmode aktiv ist und noch keines existiert.
+- [x] Fehler (seit 2.0): Nach Tod → neue Welt/Laden blieb das Todes-Overlay im DOM → Controller hing im Menü-Modus (Stick ohne Wirkung). Overlay wird jetzt bei newGame/loadGame entfernt (v22d.js). Test t20/paddeath22.
