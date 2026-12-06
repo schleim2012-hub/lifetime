@@ -1,0 +1,5 @@
+module.exports=async()=>{ await ev(()=>{ NG20.mode='normal'; NG20.size='mittel'; }); await startGame(); const x=await flatX(); await go(x); await p.waitForTimeout(12000);
+ const cdp=await p.context().newCDPSession(p); await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval',{interval:200}); await cdp.send('Profiler.start'); await ev(()=>{ INPUT.jx=1; }); await p.waitForTimeout(4000); await ev(()=>{ INPUT.jx=0; }); const {profile}=await cdp.send('Profiler.stop');
+ const self={}; const dt=profile.timeDeltas; const idx={}; profile.nodes.forEach(n=>idx[n.id]=n); const cnt={}; for(const s of profile.samples) cnt[s]=(cnt[s]||0)+1;
+ for(const n of profile.nodes){ const c=cnt[n.id]||0; if(!c) continue; const k=n.callFrame.functionName+' '+n.callFrame.url.split('/').pop()+':'+n.callFrame.lineNumber; self[k]=(self[k]||0)+c; }
+ const tot=profile.samples.length; console.log('PROF',Object.entries(self).sort((a,b)=>b[1]-a[1]).slice(0,22).map(([k,v])=>(100*v/tot).toFixed(1)+'% '+k).join('\n')); };

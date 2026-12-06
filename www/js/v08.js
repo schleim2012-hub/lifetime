@@ -279,7 +279,7 @@ const _drawBackground8=drawBackground; drawBackground=function(){ _drawBackgroun
   const gr=ctx.createLinearGradient(0,VH*0.25,0,VH*0.75); gr.addColorStop(0,'rgba(120,200,90,0)'); gr.addColorStop(1,`rgba(130,210,100,${0.05+0.08*dl})`); ctx.fillStyle=gr; ctx.fillRect(0,0,VW,VH); } catch(e){} };
 // Atompilze direkt hinter den Bergen einzeichnen (vor dem Parallax): eigener Hook auf skyExtras
 const _skyExtras8=typeof skyExtras==='function'?skyExtras:null;
-if(_skyExtras8){ skyExtras=function(){ _skyExtras8(); try{ const VW=G.VW, VH=G.VH, cam=G.cam, dl=dayLight(); const surf=84*T-cam.y; const by=Math.round(VH*0.6+(surf-VH*0.55)*0.05*1.6);
+if(_skyExtras8){ skyExtras=function(){ _skyExtras8(); try{ const VW=G.VW, VH=G.VH, cam=G.cam, dl=dayLight(); const surf=((typeof surfSm23==='function'?surfSm23():84)*T-cam.y); const by=Math.round(VH*0.6+(surf-VH*0.55)*0.05*1.6);
   for(let i=0;i<2;i++){ const img=ATOM8[i]; const span=2600; const x=((i*1300+300-cam.x*0.03)%span+span)%span-200; if(x>VW+50) continue; ctx.globalAlpha=(0.22+0.3*dl)*(i?0.8:1); ctx.drawImage(img,Math.round(x),by-img.height+20); }
   ctx.globalAlpha=1; } catch(e){ ctx.globalAlpha=1; } }; }
 

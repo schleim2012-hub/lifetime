@@ -72,3 +72,13 @@ SFX Runde 3 Gen-IDs: zap qGnDxXEXYCeqgCniVpUg, amb_cave P5CccurMrs08m2JbasWV, am
 - Itemnamen angepasst (Pylonenlanze, Libellenflügel, Zahnpulver, Leitkegel, Entwertete Fahrkarte, Alte Fernbedienung, Rostiger Ölkanister, Baustellenleuchte …). Heiligtum/Verderbnis entkitscht (gedämpfte Farben).
 - v221.js: Neon-Akzente bei Nacht (Lampen, Fackeln, Erze/Kristalle freiliegend, Schilder/Fenster in Städten, Wolkenlabor, Gegneraugen, Glühwürmchen, Kabel in Kabelansicht), Alpha ≤0.35, Option „Neon-Akzente bei Nacht“. FPS an/aus gleich (16,6 ms).
 - Tests: Suite A+B errs [], neon221/neon221b (Nacht-Shots shots/v221/), Lineup shots/v221/lineup_neu.png.
+
+## 2.3 (vc21) – Qualitätsrunde + Petes Zusatz
+- v23a: neues Licht (Flutfüllung pro Block, 8 Nachbarn, Abnahme Luft 0.068 / Block 0.135 / Wasser 0.1; Himmelslicht bis erstem undurchsichtigen Block; Technik nach TerraLegion/merraria, MIT, eigene Umsetzung). fogBand und Vordergrund-Streifen entfernt. Hintergrund-Anker surfSm23 (gleitender Mittelwert ±48 Spalten, zeitlich geglättet). Deko (Wrack) bekommt Nacht-Tönung, weiche Rauchwolken.
+- v23b: neue Spielfigur (Rig 40×54, Idle 4, Lauf 14, Sprung/Fall, Schlag 6, Zielen 11 Stufen, Treffer, Klettern, Sitzen, Tod). Posen nach Clint Bellanger „Platformer Animations“ (CC-BY 3.0).
+- v23c: Sprite-Säuberung (Median-Cut 20 Farben, Kontur) + generierte Lauf-/Angriffs-/Treffer-Frames für Menschen-Gegner und NPCs (Lasse Lasagne ausgenommen – liegt auf dem Sofa).
+- v23d: Icon-Normalisierer (28 px in 32, 16 Farben, Kontur).
+- v23e (Petes Zusatz): 13 Zimmer-Gegenstände (Tile 243–255, Werkbank), Zimmer-Prüfung room23, Einzug nur mit passendem Gegenstand, Banner, Tab „Wohnen“ mit Zuweisung, 1-Tag-Anheuern (Gerda 35, Mecki 30, Fritz 35, Rudi 40 Kronkorken; G.flags.hire23), Laden mit Kaufen/Verkaufen/Rückkauf (Preis = 30 % Wert, G.flags.back23).
+- v23f: Block-Übergänge (gezackte 2–5 px Kanten, Priorität Grundgestein > Stein > Sandstein > Schnee > Kies/Schlamm/Asche > Erde > Sand).
+- Achtung: Welt-Tiles sind Uint8 – neue Tile-IDs müssen < 256 sein (frei waren nur noch 119,153,155,162–169,217,218,243–255).
+- Tests: t20/v23.js, npc23.js, anim23.js, hero23.js, icons23.js, wrack23.js, lt23.js, prof23.js.

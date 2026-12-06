@@ -46,9 +46,9 @@ function camDepth20(){ const w=G.w; const P=G.player; const tx=Math.floor((G.cam
 const _drawBackground20=drawBackground;
 drawBackground=function(){ _drawBackground20(); if(G.state!=='play'||!G.w||!G.w.feat||!G.w.feat.biomes||G.w.feat.sky20) return; try{
   const ws=biomeWeights5(); const VW=G.VW, VH=G.VH; const cam=G.cam; const dl=dayLight(); const f=0.62;
-  const surf=((G.w.sky[Math.floor((cam.x+VW/2)/T)]||84)*T-cam.y);
+  const surf=((typeof surfSm23==='function'?surfSm23():84)*T-cam.y); // 2.3: ruhig, springt nicht mit dem Gelände
   const by=Math.round(surf+ (VH*0.55-surf)*0.35)+4; if(by<-10||by-130>VH) return;
-  for(const b in ws){ const c=D20.mid[b]||buildMid20(b); const off=-(((cam.x*f)%1024)+1024)%1024; ctx.save(); ctx.globalAlpha=Math.min(1,ws[b])*0.95; for(let x=off;x<VW;x+=1024) ctx.drawImage(c,Math.round(x),by-130); ctx.restore(); }
+  for(const b in ws){ const c=D20.mid[b]||buildMid20(b); const off=-(((cam.x*f)%1024)+1024)%1024; ctx.save(); ctx.globalAlpha=Math.min(1,ws[b])*0.95; for(let x=off;x<VW;x+=1024) ctx.drawImage(c,Math.round(x),by-130); if(by<VH){ ctx.fillStyle={wald:'#2c4a38',kiefer:'#1f3d36',wueste:'#a8805a',verbrannt:'#2a2220',stadt:'#3a3e48',schnee:'#7a90a6',oedland:'#8a5040'}[b]||'#334'; ctx.fillRect(0,by-1,VW,VH-by+1); } ctx.restore(); }
   // Dunst über der Mittelebene: weiter weg = heller/blasser (Luftperspektive)
   const hz=G.bloodmoon?'60,10,10':dl>0.6?'205,200,190':'40,48,70'; const gr=ctx.createLinearGradient(0,by-140,0,by+20); gr.addColorStop(0,`rgba(${hz},0)`); gr.addColorStop(0.7,`rgba(${hz},${0.22*Math.max(0.35,dl)})`); gr.addColorStop(1,`rgba(${hz},${0.3*Math.max(0.35,dl)})`);
   ctx.fillStyle=gr; ctx.fillRect(0,by-140,VW,160);

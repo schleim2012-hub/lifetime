@@ -14,7 +14,7 @@ if(typeof caveShafts20==='function') caveShafts20=function(){};
       if(ws.verbrannt&&Math.random()<ws.verbrannt*0.7) G.parts.push({x:G.cam.x+Math.random()*VW,y:G.cam.y-4,vx:6,vy:14+Math.random()*8,life:7,col:Math.random()<0.85?'#4a4440':'#ff7a30',sz:1,leaf:true,ph:Math.random()*6,light:Math.random()<0.15?0.4:0});
       if((ws.wueste||ws.oedland)&&Math.random()<0.35*Math.max(ws.wueste||0,ws.oedland||0)) G.parts.push({x:G.cam.x-4,y:G.cam.y+VH*(0.3+Math.random()*0.6),vx:60+Math.random()*40,vy:(Math.random()-0.5)*6,life:8,col:ws.oedland?'#c88a6a':'#e8cc90',sz:1}); } } };
   // Bodennebel jetzt in der Welt-Ebene: nach Blöcken/Möbeln, vor den Figuren, leichter
-  const _dw=drawWorld; drawWorld=function(){ const v=_dw.apply(this,arguments); try{ if(G.state==='play'&&G.w&&!(G.w.feat&&G.w.feat.sky20)){ ctx.save(); ctx.globalAlpha=0.55; fogBand(v.ox,v.oy); ctx.restore(); } }catch(e){} return v; };
+  const _dw=drawWorld; drawWorld=function(){ const v=_dw.apply(this,arguments); try{ if(G.state==='play'&&G.w&&!(G.w.feat&&G.w.feat.sky20)){ /* 2.3: Bodennebel-Band entfernt (lag als dunkler Streifen über dem Boden) */ } }catch(e){} return v; };
 })();
 // 3) Licht: oberste Erdschichten unter der Graslinie bekommen Tageslicht (sanft abnehmend) – Abdunklung nur noch mit zunehmender Tiefe
 (function(){ const _cl=computeLight; computeLight=function(x0,y0,w,h){ _cl(x0,y0,w,h); if(!G.w||!G.w.sky) return; const dl=dayLight(); const sky=G.w.sky, W=G.w.W;

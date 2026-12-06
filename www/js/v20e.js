@@ -10,7 +10,7 @@ function paintChunk20(cx,cy,cv){ const S=CH20.S, w=G.w; const g=cv.getContext('2
     for(let y=Y0;y<Y0+S;y++)for(let x=X0;x<X0+S;x++){ const b=bget(x,y); const sx=(x-X0)*T, sy=(y-Y0)*T;
       if(b&&GFX.walls[b]) g.drawImage(GFX.walls[b],sx,sy);
       else if(x>=0&&x<w.W&&tget(x,y)===0&&y>caveY(x)) g.drawImage(y>w.sky[x]+25?LOOK.caveWall.stone:LOOK.caveWall.dirt,sx,sy); }
-    g.fillStyle='rgba(0,0,0,0.38)'; for(let y=Y0;y<Y0+S;y++)for(let x=X0;x<X0+S;x++){ if(bget(x,y)) g.fillRect((x-X0)*T,(y-Y0)*T,T,T); }
+    for(let y=Y0;y<Y0+S;y++)for(let x=X0;x<X0+S;x++){ if(bget(x,y)){ g.fillStyle=(x>=0&&x<w.W&&y>w.sky[x]+8)?'rgba(0,0,0,0.36)':'rgba(0,0,0,0.16)'; g.fillRect((x-X0)*T,(y-Y0)*T,T,T); } }
     for(let y=Y0;y<Y0+S;y++)for(let x=X0;x<X0+S;x++){ const t=tget(x,y); if(!t||dynTile20(t)) continue; const tex=GFX.tiles[t]; if(!tex) continue; const v=((x*7+y*13)&3); const sx=(x-X0)*T, sy=(y-Y0)*T; const d=TILES[t];
       if(d.s&&!d.glass&&!d.plat&&t!==19&&t!==20&&(NATURAL.has(t)||t<48)){ let id=t; if(t===2&&TILES[tget(x,y-1)].s) id=1; if(t===54&&TILES[tget(x,y-1)].s) id=56; const m=exposedMask(x,y); g.drawImage(m?framedTile(id,v,m):GFX.tiles[id][v],sx,sy); }
       else if(tex[v]) g.drawImage(tex[v],sx,sy); } }

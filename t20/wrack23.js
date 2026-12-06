@@ -1,0 +1,2 @@
+module.exports=async()=>{ await ev(()=>{ NG20.mode='normal'; NG20.size='klein'; }); await startGame(); await p.waitForTimeout(2500);
+ for(const [n,t] of [['tag',0.3],['abend',0.55],['nacht',0.75]]){ await ev((t)=>{ const P=G.player; const wr=G.w.feat.wreck; P.x=(wr.x+14)*T; P.y=(surfaceY(wr.x+14)-3)*T; G.time=t; G.msgs=[]; },t); await p.waitForTimeout(1500); await shot('wrack23_'+n+(process.env.V23||'')); } };
