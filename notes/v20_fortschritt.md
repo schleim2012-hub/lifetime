@@ -11,7 +11,7 @@ Start: So 06.12.2026 16:35 (Berlin)
 - [ ] 8 Terraria-Lückenliste (notes/v20_terraria_luecken.md) + Wiring/Mechanismen (Pflicht)
 - [ ] 9 Weitere Systeme (Accessoires, Reforge, Angeln, Kräuter, NPC-Häuser, Events, Pets/Mounts, Buffs)
 - [ ] 10 Bug-Check komplett
-- [ ] 11 Build v2.0, Deploy, curl, Tag
+- [x] 11 Build v2.0 (versionCode 16), Deploy gh-pages, curl 200 + MIME + sha 315c19bb…7048, Tag v2.0 (master e16de67, gh-pages e5dbd33)
 
 Nachtrag 06.12. 16:45:
 - [x] 12 Meldungen/HUD klein & dezent, Duplikate „×3“, schnell ausblenden (Ref: pete_feedback/v20_schrift_boss.jpg)
