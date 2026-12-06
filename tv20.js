@@ -2,7 +2,7 @@ const pw=require('/usr/local/lib/pnpm/5/.pnpm/playwright-core@1.59.1/node_module
 const S='/workspace/lifetime/shots/v20/'; const mode=process.argv[2]||'all'; const has=m=>mode==='all'||mode.split(',').includes(m);
 const VP=(process.argv[3]||'780x360x3').split('x').map(Number);
 (async()=>{ const b=await pw.chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']}); const ctx=await b.newContext({viewport:{width:VP[0],height:VP[1]},deviceScaleFactor:VP[2],isMobile:true,hasTouch:true}); const p=await ctx.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message)); p.on('console',m=>{ if(m.type()==='error') errs.push(m.text()); });
- await p.goto('http://localhost:18611/index.html'); await p.evaluate(()=>{ localStorage.clear(); localStorage.setItem('lifetime_intro_seen','1'); }); await p.reload(); await p.waitForTimeout(2500);
+ await p.goto('http://localhost:'+(process.env.PORT||18611)+'/index.html'); await p.evaluate(()=>{ localStorage.clear(); localStorage.setItem('lifetime_intro_seen','1'); }); await p.reload(); await p.waitForTimeout(2500);
  const shot=async(n,w)=>{ if(w) await p.waitForTimeout(w); await p.screenshot({path:S+n+'.png'}); };
  const ev=(f,a)=>p.evaluate(f,a); const log=async(l,f,a)=>console.log(l,JSON.stringify(await p.evaluate(f,a)));
  global.p=p; global.ev=ev; global.log=log; global.shot=shot; global.has=has; global.VP=VP;
