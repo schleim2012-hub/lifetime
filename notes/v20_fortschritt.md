@@ -50,3 +50,4 @@ SFX Runde 3 Gen-IDs: zap qGnDxXEXYCeqgCniVpUg, amb_cave P5CccurMrs08m2JbasWV, am
 - [x] v21e.js: Anleitung „Neu in 2.1“, Version 2.1, kompakter Dialog auf Handys. v21f.js: handgezeichnete Icons für alle neuen Gegenstände.
 - [!] ElevenLabs: Titel-/Tagmusik (3. Versuch) und Berta-Stimme (2. Versuch) erneut „failed“. Ursache: Der Workspace bietet aktuell keine Audio-Knoten (nur Bild/Sandbox/Dubbing). Konto-Abfrage verlangt neue Berechtigung (user_read). Nicht weiter versucht (Regel max. 2–3 Versuche).
 - Tests: t20/str21, feat21, mobs21, slope21, map21, ui21, save21, sc21, dlg21 + alle alten (hof, sky, depth, wire, extra, kuh2, kuh3, menu, world, boss, hud, ids, pad, fps, aud): errs []. Screenshots shots/v21/.
+- [x] 2.1 (vc18) deployt 06.12.2026 18:55 (Berlin): sha256 cac6abfe7d0918e20b7cba629c47b68d775fdc16d109d202d0335f0a06081d3f, 52,65 MB, Tag v2.1, gh-pages 055e938
