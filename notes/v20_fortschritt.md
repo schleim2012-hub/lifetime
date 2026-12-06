@@ -66,3 +66,9 @@ SFX Runde 3 Gen-IDs: zap qGnDxXEXYCeqgCniVpUg, amb_cave P5CccurMrs08m2JbasWV, am
 - [x] Nachtrag 2.2: Ausrüstungsplätze mit Silhouetten (Kopf/Brust/Beine/Füße/Zubehör) und einzeiligen Beschriftungen (vorher graue Kästen, „ZUBEHÖR 2“ umgebrochen); Heiligtum hält Abstand zur Verderbnis; Heiligtum entsteht zuverlässig, sobald Hardmode aktiv ist und noch keines existiert.
 - [x] Fehler (seit 2.0): Nach Tod → neue Welt/Laden blieb das Todes-Overlay im DOM → Controller hing im Menü-Modus (Stick ohne Wirkung). Overlay wird jetzt bei newGame/loadGame entfernt (v22d.js). Test t20/paddeath22.
 - [x] 2.2 (vc19) deployt 06.12.2026 20:21 (Berlin): sha256 d62e60f38e0df3b423c1a296b72f7b207ef99d9bc47bc16ebdc050072a341e1a, 52,86 MB, signiert v2+v3, Tag v2.2 (61578dc), gh-pages 267677f, curl 200 + application/vnd.android.package-archive
+
+## 2.2.1 (vc20) – alles im Pete-Stil + dezentes Nacht-Neon
+- Neue Sprites (GenerateImage mit Petes Figuren als Referenz, art-src/v221/, max. 2 Versuche/Motiv): Knochenwache, Klopapier-Mumie, Echsen-Ede, Seelenfresser, Kürbiskopf, Frostmann, Pylonen-Pony (statt Einhorn), Zahn-Zenzi (statt Fee); Bosse Die Geisterbahn (+Waggon, Drohne), Glotzzwillinge, Schrott-Schorsch, Beton-Bodo; 79 Icons (make221c.py).
+- Itemnamen angepasst (Pylonenlanze, Libellenflügel, Zahnpulver, Leitkegel, Entwertete Fahrkarte, Alte Fernbedienung, Rostiger Ölkanister, Baustellenleuchte …). Heiligtum/Verderbnis entkitscht (gedämpfte Farben).
+- v221.js: Neon-Akzente bei Nacht (Lampen, Fackeln, Erze/Kristalle freiliegend, Schilder/Fenster in Städten, Wolkenlabor, Gegneraugen, Glühwürmchen, Kabel in Kabelansicht), Alpha ≤0.35, Option „Neon-Akzente bei Nacht“. FPS an/aus gleich (16,6 ms).
+- Tests: Suite A+B errs [], neon221/neon221b (Nacht-Shots shots/v221/), Lineup shots/v221/lineup_neu.png.
