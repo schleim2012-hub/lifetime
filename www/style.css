@@ -281,3 +281,40 @@ img.pix{width:28px;height:28px;image-rendering:pixelated;flex:none}
 #ngmodal p{margin:0 0 12px;color:#e0c8b0;font-size:14px}
 #ngmodal .row{display:flex;gap:10px;justify-content:center}
 #ngmodal button{min-width:110px;padding:9px}
+/* ===== 2.0: dezentes, kompaktes HUD (Terraria-Maß) ===== */
+html:not(.uisz-lg):not(.uisz-xl) #hot .slot{width:27px;height:27px;border-width:1px;border-radius:4px}
+html:not(.uisz-lg):not(.uisz-xl) #hot .slot img{width:21px;height:21px}
+html:not(.uisz-lg):not(.uisz-xl) #hot .slot .n{font-size:8px}
+html:not(.uisz-lg):not(.uisz-xl) #hot .slot.sel{transform:scale(1.1)}
+html:not(.uisz-lg):not(.uisz-xl) #hot .slot .k{font-size:7px}
+html:not(.uisz-lg):not(.uisz-xl) #hotname{font-size:10px;height:12px}
+html:not(.uisz-lg):not(.uisz-xl) .tbtn{width:24px;height:24px}
+html:not(.uisz-lg):not(.uisz-xl) .tbtn::after{inset:4px}
+html:not(.uisz-lg):not(.uisz-xl) #topr{gap:3px;margin-top:3px}
+html:not(.uisz-lg):not(.uisz-xl) #bars{width:104px}
+html:not(.uisz-lg):not(.uisz-xl) .bar{height:5px;margin:0 0 2px 13px}
+html:not(.uisz-lg):not(.uisz-xl) .bar span{font-size:8px;left:-13px;top:-4px}
+html:not(.uisz-lg):not(.uisz-xl) #lifelbl{font-size:9px}
+html:not(.uisz-lg):not(.uisz-xl) #hearts{width:115px;height:11px}
+html:not(.uisz-lg):not(.uisz-xl) #mm{width:112px;height:66px}
+html:not(.uisz-lg):not(.uisz-xl) #mmz div{width:17px;height:17px;font-size:12px;line-height:16px}
+html:not(.uisz-lg):not(.uisz-xl) #mmz{left:-21px;top:4px;gap:3px}
+html:not(.uisz-lg):not(.uisz-xl) #clock{font-size:9px;padding:2px 5px}
+html:not(.uisz-lg):not(.uisz-xl) .cbtn{width:48px;height:48px}
+html:not(.uisz-lg):not(.uisz-xl) .cbtn.big{width:58px;height:58px}
+html:not(.uisz-lg):not(.uisz-xl) .cbtn b{width:21px;height:21px}
+html:not(.uisz-lg):not(.uisz-xl) .cbtn small{font-size:6px}
+html:not(.uisz-lg):not(.uisz-xl) #stick{width:112px;height:112px}
+html:not(.uisz-lg):not(.uisz-xl) #knob{left:33px;top:33px;width:44px;height:44px}
+/* Meldungen: klein, gestapelt, Duplikate ×N */
+#msgs{top:auto;bottom:62px;left:calc(132px + env(safe-area-inset-left));transform:none;width:auto;max-width:42%;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+#msgs div,#msgs .msg{font-size:10px!important;font-weight:600;letter-spacing:.2px;padding:1px 8px 1px 6px!important;margin:0!important;display:block!important;background:linear-gradient(90deg,rgba(8,5,4,.62),rgba(8,5,4,.35) 80%,transparent)!important;border-left:2px solid currentColor;line-height:1.3;text-shadow:1px 1px 0 #000;animation:msgIn20 .25s ease-out both}
+#msgs .msg b.x{color:#fff;opacity:.85;margin-left:4px;font-size:9px}
+html.uisz-lg #msgs div{font-size:13px!important}html.uisz-xl #msgs div{font-size:15px!important}
+@keyframes msgIn20{from{opacity:0;transform:translateX(-8px)}to{transform:none}}
+/* große Ereignismeldung (Boss besiegt, Event) – kurz, mittig */
+#banner20{position:absolute;left:50%;top:22%;transform:translateX(-50%);pointer-events:none;text-align:center;font-family:Impact,"Arial Black",sans-serif;letter-spacing:1px;color:#ffe0a0;font-size:20px;text-shadow:0 2px 0 #000,0 0 12px rgba(0,0,0,.8);opacity:0;transition:opacity .4s}
+#banner20 small{display:block;font-family:inherit;font-size:11px;color:#e8d8c0;letter-spacing:.5px;font-weight:normal}
+#banner20.on{opacity:1}
+#floats div{font-size:10px}#floats div.dmg{font-size:11px}#floats div.dmg.crit{font-size:15px}
+.bub{font-size:10px;max-width:160px;padding:3px 6px}

@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id);
 function icon(id,sz){ return `<img src="${GFX.iconURL[id]||''}" style="width:${sz||28}px;height:${sz||28}px">`; }
 const UI={pick:null,tab:'inv',cont:null,hudT:0,
- refreshHot(){ const P=G.player; if(!P) return; let h=''; for(let i=0;i<HOT_N;i++){ const s=P.inv[i]; h+=`<div class="slot ${i===P.sel?'sel':''}" data-i="${i}"><span class="k">${i+1}</span>${s?icon(s.id)+(s.n>1?`<span class="n">${s.n}</span>`:''):''}</div>`; } $('hot').innerHTML=h; const cur=P.inv[P.sel]; $('hotname').textContent=cur?ITEMS[cur.id].n:'';
+ refreshHot(){ const P=G.player; if(!P) return; let h=''; for(let i=0;i<HOT_N;i++){ const s=P.inv[i]; h+=`<div class="slot ${i===P.sel?'sel':''}" data-i="${i}"><span class="k">${i+1}</span>${s?icon(s.id)+(s.n>1?`<span class="n">${s.n}</span>`:''):''}</div>`; } $('hot').innerHTML=h; const cur=P.inv[P.sel]; $('hotname').textContent=cur&&ITEMS[cur.id]?ITEMS[cur.id].n:'';
    $('a-lbl').textContent=actLabel(); if(!$('panel').classList.contains('hide')&&UI.tab==='inv') UI.renderInv(); },
  msgs(){ $('msgs').innerHTML=G.msgs.map(m=>`<div style="color:${m.col};opacity:${Math.min(1,m.life)}">${m.t}</div>`).join(''); },
  hud(dt){ UI.hudT-=dt; if(UI.hudT>0) return; UI.hudT=0.15; const P=G.player;

@@ -1,0 +1,1 @@
+module.exports=async()=>{ console.log(await ev(()=>Object.keys(ITEMS).filter(k=>/milch|kaese|weizen|samen|karott|kartoff|eier|ei10|wolle|futter|heu|butter|leder|kuchen|sahne|honig|apfel|beere/.test(k)).map(k=>k+':'+ITEMS[k].n).join(', '))); console.log(await ev(()=>JSON.stringify(Object.keys(NPCS)))); console.log(await ev(()=>typeof npcSay+' '+typeof bubble+' '+typeof say9)); };

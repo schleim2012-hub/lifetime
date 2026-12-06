@@ -81,7 +81,6 @@ public class MainActivity extends Activity {
     volatile int buttons;
     volatile long last;
     volatile String name = "";
-    final Object lock = new Object();
 
     static final int[] MAP = {
       KeyEvent.KEYCODE_BUTTON_A,      // 0 Cross / A
@@ -112,43 +111,41 @@ public class MainActivity extends Activity {
       return -1;
     }
 
+    volatile int pressed; // Flanken seit letztem poll (kurze Taps gehen nicht verloren)
+    volatile boolean presentC; volatile long presentT;
+
     void onKey(KeyEvent e) {
-      synchronized (lock) {
-        remember(e.getDevice());
-        int bit = bitOf(e.getKeyCode());
-        if (bit >= 0) {
-          if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) buttons |= (1 << bit);
-          else if (e.getAction() == KeyEvent.ACTION_UP) buttons &= ~(1 << bit);
-        }
-        last = System.currentTimeMillis();
+      remember(e.getDevice());
+      int bit = bitOf(e.getKeyCode());
+      if (bit >= 0) {
+        if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) { buttons |= (1 << bit); pressed |= (1 << bit); }
+        else if (e.getAction() == KeyEvent.ACTION_UP) buttons &= ~(1 << bit);
       }
+      last = System.currentTimeMillis();
     }
 
     void onMotion(MotionEvent e) {
-      synchronized (lock) {
-        remember(e.getDevice());
-        lx = e.getAxisValue(MotionEvent.AXIS_X);
-        ly = e.getAxisValue(MotionEvent.AXIS_Y);
-        // Rohachsen: JS entscheidet, was rechter Stick und was Trigger ist
-        rx = e.getAxisValue(MotionEvent.AXIS_Z);
-        ry = e.getAxisValue(MotionEvent.AXIS_RZ);
-        l2 = e.getAxisValue(MotionEvent.AXIS_RX);
-        r2 = e.getAxisValue(MotionEvent.AXIS_RY);
-        hx = e.getAxisValue(MotionEvent.AXIS_HAT_X);
-        hy = e.getAxisValue(MotionEvent.AXIS_HAT_Y);
-        // LTRIGGER/RTRIGGER/BRAKE/GAS werden in poll() extra mitgeschickt (über die gleichen Felder plus a[])
-        axLt = e.getAxisValue(MotionEvent.AXIS_LTRIGGER);
-        axRt = e.getAxisValue(MotionEvent.AXIS_RTRIGGER);
-        axBr = e.getAxisValue(MotionEvent.AXIS_BRAKE);
-        axGs = e.getAxisValue(MotionEvent.AXIS_GAS);
-        last = System.currentTimeMillis();
-      }
+      remember(e.getDevice());
+      // nur der aktuellste Wert zaehlt (keine historischen Samples, kein Puffer)
+      lx = e.getAxisValue(MotionEvent.AXIS_X);
+      ly = e.getAxisValue(MotionEvent.AXIS_Y);
+      rx = e.getAxisValue(MotionEvent.AXIS_Z);
+      ry = e.getAxisValue(MotionEvent.AXIS_RZ);
+      l2 = e.getAxisValue(MotionEvent.AXIS_RX);
+      r2 = e.getAxisValue(MotionEvent.AXIS_RY);
+      hx = e.getAxisValue(MotionEvent.AXIS_HAT_X);
+      hy = e.getAxisValue(MotionEvent.AXIS_HAT_Y);
+      axLt = e.getAxisValue(MotionEvent.AXIS_LTRIGGER);
+      axRt = e.getAxisValue(MotionEvent.AXIS_RTRIGGER);
+      axBr = e.getAxisValue(MotionEvent.AXIS_BRAKE);
+      axGs = e.getAxisValue(MotionEvent.AXIS_GAS);
+      last = System.currentTimeMillis();
     }
 
     void remember(InputDevice d) {
       if (d == null) return;
       String n = d.getName();
-      if (n != null && n.length() > 0) name = n;
+      if (n != null && n.length() > 0 && !n.equals(name)) name = n;
     }
 
     boolean devicePresent() {
@@ -165,21 +162,34 @@ public class MainActivity extends Activity {
       }
       return false;
     }
-
-    @JavascriptInterface public String poll() {
-      synchronized (lock) {
-        boolean on = devicePresent() || (System.currentTimeMillis() - last < 8000 && last > 0);
-        String n = name == null ? "" : name.replace("\\", "\\\\").replace("\"", "\\\"");
-        return "{\"on\":" + (on ? "true" : "false")
-          + ",\"a\":[" + fz(lx)+","+fz(ly)+","+fz(rx)+","+fz(ry)+","+fz(l2)+","+fz(r2)+","+fz(axLt)+","+fz(axRt)+","+fz(hx)+","+fz(hy)+","+fz(axBr)+","+fz(axGs)+"]"
-          + ",\"b\":" + (buttons & 0x3ffff) + ",\"name\":\"" + n + "\"}";
-      }
+    // Geraeteliste nur alle 1,5 s abfragen (das war teuer und hat pro Frame gebremst)
+    boolean presentCached() {
+      long now = System.currentTimeMillis();
+      if (now - presentT > 1500) { presentT = now; presentC = devicePresent(); }
+      return presentC || (last > 0 && now - last < 8000);
     }
-    @JavascriptInterface public boolean connected() { return devicePresent() || (System.currentTimeMillis() - last < 8000 && last > 0); }
 
-    static String fz(float v) {
-      if (v > -0.01f && v < 0.01f) return "0";
-      return String.format(java.util.Locale.US, "%.3f", v);
+    final StringBuilder sb = new StringBuilder(256);
+    @JavascriptInterface public String poll() {
+      boolean on = presentCached();
+      int pr = pressed; pressed = 0;
+      String n = name == null ? "" : name.replace("\\", "").replace("\"", "");
+      sb.setLength(0);
+      sb.append("{\"on\":").append(on ? "true" : "false").append(",\"a\":[");
+      fz(sb, lx); sb.append(','); fz(sb, ly); sb.append(','); fz(sb, rx); sb.append(','); fz(sb, ry); sb.append(',');
+      fz(sb, l2); sb.append(','); fz(sb, r2); sb.append(','); fz(sb, axLt); sb.append(','); fz(sb, axRt); sb.append(',');
+      fz(sb, hx); sb.append(','); fz(sb, hy); sb.append(','); fz(sb, axBr); sb.append(','); fz(sb, axGs);
+      sb.append("],\"b\":").append((buttons | pr) & 0x3ffff).append(",\"p\":").append(pr & 0x3ffff).append(",\"name\":\"").append(n).append("\"}");
+      return sb.toString();
+    }
+    @JavascriptInterface public boolean connected() { return presentCached(); }
+
+    static void fz(StringBuilder sb, float v) {
+      if (v > -0.01f && v < 0.01f) { sb.append('0'); return; }
+      int q = Math.round(v * 1000f);
+      if (q < 0) { sb.append('-'); q = -q; }
+      sb.append(q / 1000).append('.');
+      int r = q % 1000; if (r < 100) sb.append('0'); if (r < 10) sb.append('0'); sb.append(r);
     }
   }
 }

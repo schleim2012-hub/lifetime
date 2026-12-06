@@ -272,7 +272,6 @@ addEventListener('pointerdown',e=>{ if(e.pointerType==='touch'||e.pointerType===
     if(e.pointerType==='touch'||(e.pointerType==='mouse'&&e.button===0&&PAD13.hide)){ PAD13.touch=true; padChrome13(false); } } } },true);
 
 function tickPad13(t){
-  requestAnimationFrame(tickPad13);
   const pad=readPad13(); const now=t||performance.now();
   PAD13.prev=PAD13.b;
   if(pad){ const active=Math.abs(pad.lx)+Math.abs(pad.ly)+Math.abs(pad.rx)+Math.abs(pad.ry)+pad.l2+pad.r2>0.06||pad.b;
@@ -290,5 +289,5 @@ function tickPad13(t){
 }
 
 applyUiSz13();
-requestAnimationFrame(tickPad13);
+// 2.0: tickPad13 wird in v20a.js direkt aus der Hauptschleife aufgerufen
 $('tver').textContent='Version 1.2.1 · Controller';

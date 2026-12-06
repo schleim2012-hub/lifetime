@@ -135,7 +135,7 @@ function devTick9(dt){ const f=feat9(); const P=G.player; PWR.shields=[];
   for(const e of G.ents){ if(e.zap9>0) e.zap9-=dt; }
   // Aktuatoren
   const a=wireArr9(); for(const k in f.act9){ const [x,y]=k.split(',').map(Number); if(!(wget(x,y)&2)){ delete f.act9[k]; continue; } }
-  for(const i of (PWR.actCells||[])){ const x=i%W, y=(i/W)|0; const lv=!!PWR.live.get(x+','+y); const t=tget(x,y); const k=x+','+y;
+  for(const i of (PWR.actCells||[])){ if(!(a[i]&1)) continue; const x=i%W, y=(i/W)|0; const lv=!!PWR.live.get(x+','+y); const t=tget(x,y); const k=x+','+y;
     if(lv&&t!==118&&TILES[t].s&&t!==17){ f.act9[k]=t; V09.raw9(x,y,118); } else if(!lv&&t===118&&f.act9[k]!=null){ V09.raw9(x,y,f.act9[k]); } } }
 // Betäubung (Elektrozaun)
 const _updateMob9=updateMob; updateMob=function(e,dt){ if(e.stun9>0){ e.stun9-=dt; const x=e.x; _updateMob9(e,dt); e.x=x; e.vx=0; if(Math.random()<dt*8) G.parts.push({x:e.x+Math.random()*e.w,y:e.y+Math.random()*e.h,vx:0,vy:-20,life:0.2,col:'#9ff',sz:1}); return; } return _updateMob9(e,dt); };

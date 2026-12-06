@@ -4,13 +4,14 @@
 const WORLD_W=3200, WORLD_H=300;
 function genWorld(seed){
   const R=rngSeed(seed); const ri=(a,b)=>a+Math.floor(R()*(b-a+1));
-  const W=WORLD_W,H=WORLD_H; const tiles=new Uint8Array(W*H), bg=new Uint8Array(W*H);
+  const W=(typeof WSIZE20!=='undefined'&&WSIZE20.W)||WORLD_W, H=(typeof WSIZE20!=='undefined'&&WSIZE20.H)||WORLD_H; const tiles=new Uint8Array(W*H), bg=new Uint8Array(W*H);
   const I=(x,y)=>y*W+x; const inb=(x,y)=>x>=0&&y>=0&&x<W&&y<H;
   const set=(x,y,t)=>{ if(inb(x,y)) tiles[I(x,y)]=t; }; const get=(x,y)=>inb(x,y)?tiles[I(x,y)]:17;
   const setbg=(x,y,b)=>{ if(inb(x,y)) bg[I(x,y)]=b; };
   const ents=[]; const feat={camps:[],houses:[],towers:[],cann:null,city:null,lake:null,lakes:[],suburbs:[],stash:null,lairs:[]};
   // ---- Abschnitte ----
-  const segs=[]; let x=30;
+  const OFF=(typeof WSIZE20!=='undefined'&&WSIZE20&&WSIZE20.ocean)||0; // 2.0: Rand für Ozeane
+  const segs=[]; let x=30+OFF;
   const push=(type,w)=>{ segs.push({type,x0:x,x1:x+w}); x+=w; };
   push('wald',ri(70,90)); // Absturz-Wald
   const mid=[['see',ri(62,72)],['wald_haus',ri(110,140)],['camp',60],['kann',ri(110,130)]];
@@ -18,13 +19,13 @@ function genWorld(seed){
   for(let i=mid.length-1;i>0;i--){ const j=ri(0,i); [mid[i],mid[j]]=[mid[j],mid[i]]; }
   for(const m of mid) push(m[0],m[1]);
   push('wald',ri(30,40));
-  const cityW=Math.min(W-30-x-70, ri(230,260)); push('stadt',cityW);
+  const cityW=Math.min(W-30-OFF-x-70, ri(230,260)); push('stadt',cityW);
   push('camp',60);
   push('wald',ri(40,60));
   // 0.7: weitere Gegenden hinter der Stadt (große Welt)
   { const ext=['wald_haus','see','vorort','camp','wald','wald_haus','vorort','see','wald','camp','wald_haus','vorort','wald','see']; let ei=ri(0,3);
-    while(W-30-x>260){ const t=ext[ei++%ext.length]; const w=t==='wald'?ri(60,110):t==='see'?ri(62,72):t==='vorort'?ri(120,170):t==='camp'?60:ri(110,140); push(t,w); push('wald',ri(25,50)); } }
-  push('wald',W-30-x);
+    while(W-30-OFF-x>260){ const t=ext[ei++%ext.length]; const w=t==='wald'?ri(60,110):t==='see'?ri(62,72):t==='vorort'?ri(120,170):t==='camp'?60:ri(110,140); push(t,w); push('wald',ri(25,50)); } }
+  push('wald',W-30-OFF-x);
   // ---- Höhenprofil ----
   const base=85; const hs=new Array(W);
   const p1=R()*10,p2=R()*10,p3=R()*10;

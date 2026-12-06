@@ -11,17 +11,17 @@
 const MUSIK_LISTE={
   titel:  ['nacht.mp3'],                       // Suno-Titeltrack folgt
   tag:    ['tag.mp3'],                         // Suno-Tagtrack folgt
-  nacht:  ['nacht.mp3'],                       // Suno-Nachttrack folgt
+  nacht:  ['el/nacht.ogg','nacht.mp3'],          // 2.0: ElevenLabs-Nachttrack + alter Track
   wald:   ['suno/wald.ogg','suno/wald_2.ogg','suno/dschungel.ogg'],   // Wald + Kiefernwald (kein eigenes Dschungel-Biom -> läuft im Wald mit)
-  wueste: ['suno/wueste.ogg'],                 // Wüste + Ödland
-  schnee: ['suno/schnee.ogg'],
+  wueste: ['suno/wueste.ogg','suno/wueste_2.ogg'],                 // Wüste + Ödland
+  schnee: ['suno/schnee.ogg','suno/schnee_2.ogg'],
   ruinen: ['ruinen.mp3'],                      // Stadt / verbrannte Zone (noch alte Musik)
-  hoehle: ['suno/hoehle.ogg'],
-  glut:   ['suno/glutschicht.ogg'],
-  wolken: ['suno/wolkeninseln.ogg'],
+  hoehle: ['suno/hoehle.ogg','suno/hoehle_2.ogg'],
+  glut:   ['suno/glutschicht.ogg','suno/glutschicht_2.ogg'],
+  wolken: ['suno/wolkeninseln.ogg','suno/wolkeninseln_2.ogg'],
   kampf:  ['suno/kampf.ogg'],
-  boss:   ['suno/boss.ogg'],
-  blut:   ['suno/blutmond.ogg'],
+  boss:   ['suno/boss.ogg','suno/boss_2.ogg'],
+  blut:   ['suno/blutmond.ogg','suno/blutmond_2.ogg'],
   // Radio-Sender (Radio/Musikbox im Spiel): Name + Datei
   radio: [
     {n:'Lagerfeuer-Folk', f:'radio1.mp3'},
