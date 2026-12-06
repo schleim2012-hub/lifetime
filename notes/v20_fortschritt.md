@@ -38,3 +38,15 @@ SFX Runde 3 Gen-IDs: zap qGnDxXEXYCeqgCniVpUg, amb_cave P5CccurMrs08m2JbasWV, am
 - [x] Musik: 7 zweite Suno-Fassungen eingebunden (Wüste, Schnee, Höhle, Glut, Wolken, Boss, Blutmond), ElevenLabs-Nachttrack (www/music/el/nacht.ogg), Skyblock spielt immer Wolkeninsel-Musik
 - [!] ElevenLabs: Titel-/Tagmusik + Berta-Stimmen fehlgeschlagen, danach verlangt der Connector neue Anmeldung/Berechtigung -> nicht weiter genutzt (kein Umweg über den API-Key)
 - [x] Testlauf komplett (pad, lineup, world, depth, hud, fps, wire, sky, boss, kuh, kuh2, extra, aud): errs [] ; Testharness schließt Charakter-Dialog nach Spielstart
+- [x] 2.0.1 (vc17) deployt: sha e46bc947…2758, Schattenband/Vordergrund weg (v201.js). Vorher/Nachher shots/v201/
+- v2.1 ElevenLabs: Berta kvXDb4nkeCeTICT5M16O, Titel kGc4FZXuBAa5S6FxDxDj, Tag PwDp9P2avf6bPx5Tplhr
+
+## 2.1 (vc18) – 06.12.2026
+- [x] v21a.js: Verlies (Ziegelturm, Schacht, 4 Hallen, Stacheln, Spinnweben, Verlieskisten, Knochenwachen), Pyramide (Wüste, Gang, Grabkammer, Sarkophag, Mumien), Dschungeltempel (unterirdisch, 3 Etagen, Druckplatten→Pfeilfallen über rote Leitung, Tempeltruhen, Echsenkrieger), Verderbnis (Faulgras/Ebenstein/Ebensand, Schluchten, Ausbreitung, Seelenfresser, violetter Himmel nur im Hintergrund, Läuterungspulver). Platzierung meidet Häuser/Städte/Lager/Seen/Fahrzeuge/Spieler-Bauten (Migration alter Spielstände), Himmelsinseln werden übersprungen (groundY21).
+- [x] Hardmode nach erstem Fleischberg-Sieg: Kobalt/Mithril/Adamant (Abbaustufe pmin 8/10/12), Barren, Bohrer, Klingen, Helme, Panzer; Gegner 1,7× LP, 1,35× Schaden, zusätzliche Nacht-Spawns.
+- [x] v21b.js: Bestiarium-Tab (Silhouetten, Werte, Beute ab 3 Siegen, global in localStorage), Kürbismond/Frostmond (8 Wellen, Fortschrittsleiste, Beute, Himmelstönung), wilde Kürbisse, Farben (10), Pinsel/Walze/Schaber (Chunk-Cache-Overlay + Hash, gespeichert).
+- [x] v21c.js: Vollbild-Weltkarte (Ziehen, Pinch, Mausrad, +/−, Zentrieren, Controller), Markierungen für Bauwerke/Lager/Leute/Bett; Tippen auf Minikarte öffnet sie.
+- [x] v21d.js: Formhammer – Halbblöcke und Schrägen mit echter Kollision (hitsSolid/isSolid/moveBody, sanftes Hochsteigen), Darstellung im Chunk-Cache; Geräusche der 6 neuen Gegner (Synthese + vorhandene Samples).
+- [x] v21e.js: Anleitung „Neu in 2.1“, Version 2.1, kompakter Dialog auf Handys. v21f.js: handgezeichnete Icons für alle neuen Gegenstände.
+- [!] ElevenLabs: Titel-/Tagmusik (3. Versuch) und Berta-Stimme (2. Versuch) erneut „failed“. Ursache: Der Workspace bietet aktuell keine Audio-Knoten (nur Bild/Sandbox/Dubbing). Konto-Abfrage verlangt neue Berechtigung (user_read). Nicht weiter versucht (Regel max. 2–3 Versuche).
+- Tests: t20/str21, feat21, mobs21, slope21, map21, ui21, save21, sc21, dlg21 + alle alten (hof, sky, depth, wire, extra, kuh2, kuh3, menu, world, boss, hud, ids, pad, fps, aud): errs []. Screenshots shots/v21/.

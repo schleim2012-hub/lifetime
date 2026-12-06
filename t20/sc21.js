@@ -1,0 +1,13 @@
+const S='/workspace/lifetime/shots/v21/';
+module.exports=async()=>{ await startGame();
+ const at=async(n,f,w)=>{ await ev(f); await p.waitForTimeout(w||1800); await p.screenshot({path:S+n+'.png'}); };
+ await at('szene_tag',()=>{ G.time=0.3; G.msgs=[]; });
+ await at('szene_abend',()=>{ G.time=0.55; G.msgs=[]; });
+ await at('szene_nacht',()=>{ G.time=0.72; G.msgs=[]; });
+ await at('szene_hoehle',()=>{ const P=G.player; const x=Math.floor(P.x/T); for(let y=surfaceY(x)+25;y<G.w.H-60;y++){ if(tget(x,y)===0&&tget(x,y-1)===0&&tget(x,y-2)===0&&TILES[tget(x,y+1)].s){ P.x=x*T; P.y=(y-2)*T; break; } } G.time=0.3; G.msgs=[]; });
+ const d=await ev(()=>G.w.feat.str21.find(s=>s.k==='verlies'));
+ if(d) await at('szene_verlies_nacht',new Function(`const P=G.player; P.x=${d.ex+3}*T; P.y=${d.gy-3}*T; P.vx=P.vy=0; G.time=0.75; G.msgs=[];`));
+ await ev(()=>{ NG20.mode='sky'; }); await startGame();
+ await at('szene_sky_tag',()=>{ G.time=0.3; G.msgs=[]; });
+ await at('szene_sky_abend',()=>{ G.time=0.55; G.msgs=[]; });
+};

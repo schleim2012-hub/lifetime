@@ -1,0 +1,1 @@
+module.exports=async()=>{ await startGame(); await log('gy',()=>{ const out=[]; for(let x=50;x<G.w.W-50;x+=7){ const a=surfaceY(x), b=groundY21(x), s=G.w.sky[x]; if(a!==b) out.push(x+':'+a+'>'+b); } return out.slice(0,40).join(' ')+' n='+out.length; }); };

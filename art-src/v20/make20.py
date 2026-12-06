@@ -14,7 +14,7 @@ exec(src)
 # Zielhöhe (wie bisher im Spiel), Reihenbelegung
 CFG={ 'kriecher':dict(H=22,rows=(0,0,2)), 'spinne':dict(H=26), 'hund':dict(H=26,zombie=True), 'geier':dict(H=26),
   'brocken':dict(H=56), 'doppelkopf':dict(H=48), 'armige':dict(H=54), 'spinnenfrau':dict(H=34),
-  'fleischberg':dict(H=74), 'geierkoenigin':dict(H=62), 'kuhfrau':dict(H=42) }
+  'fleischberg':dict(H=74), 'geierkoenigin':dict(H=62), 'kuhfrau':dict(H=42), 'knochenwache':dict(H=44), 'mumie':dict(H=44), 'echsenkrieger':dict(H=46), 'kuerbiskopf':dict(H=46), 'frostmann':dict(H=42), 'seelenfresser':dict(H=30) }
 def rot(a,deg):
     im=Image.fromarray(a,'RGBA').rotate(deg,expand=True,resample=Image.NEAREST); b=np.asarray(im); ys,xs=np.nonzero(b[...,3]>0)
     return b[ys.min():ys.max()+1, xs.min():xs.max()+1].copy()
