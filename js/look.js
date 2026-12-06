@@ -113,11 +113,13 @@ drawBackground=function(){
   if(dl<0.5){ ctx.fillStyle=`rgba(255,255,255,${(0.5-dl)*1.6})`; for(let i=0;i<70;i++){ const x=((i*137.5-cam.x*0.01)%VW+VW)%VW, y=(i*71.3)%(VH*0.6); ctx.fillRect(x|0,y|0,i%9===0?2:1,i%9===0?2:1);} }
   // Sonne / Mond
   const ang=((h-6)/24)*Math.PI*2; const sx=VW/2-Math.cos(ang)*VW*0.42, sy=VH*0.8-Math.sin(ang)*VH*0.68;
+  const mx=VW/2+Math.cos(ang)*VW*0.42, my=VH*0.8+Math.sin(ang)*VH*0.68;
+  if(typeof sunMoon20==='function'){ sunMoon20(sx,sy,mx,my); } else {
   if(sy<VH*0.9){ ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.drawImage(LOOK.glow.warm,sx-70,sy-70,140,140); ctx.restore();
     ctx.fillStyle='#fff3a0'; ctx.fillRect(sx-11,sy-13,22,26); ctx.fillRect(sx-13,sy-11,26,22); ctx.fillStyle='#fffbe0'; ctx.fillRect(sx-8,sy-10,16,20); ctx.fillRect(sx-10,sy-8,20,16); ctx.fillStyle='#ffffff'; ctx.fillRect(sx-6,sy-6,8,8); }
-  const mx=VW/2+Math.cos(ang)*VW*0.42, my=VH*0.8+Math.sin(ang)*VH*0.68;
   if(my<VH*0.9){ const bm=G.bloodmoon; if(bm){ ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.drawImage(LOOK.glow.red,mx-60,my-60,120,120); ctx.restore(); }
     ctx.fillStyle=bm?'#e02020':'#eef0f8'; ctx.fillRect(mx-9,my-11,18,22); ctx.fillRect(mx-11,my-9,22,18); ctx.fillStyle=bm?'#a01010':'#c8cce0'; ctx.fillRect(mx-5,my-5,4,4); ctx.fillRect(mx+3,my+2,3,3); ctx.fillRect(mx-2,my+5,2,2); }
+  }
   // Wolken
   const span=VW+400; for(let i=0;i<8;i++){ const cl=LOOK.clouds[i%5]; let x=((i*331+G.clock*(3+i%3)-cam.x*0.05)%span+span)%span-200; const y=14+((i*53)%70)-Math.max(0,(84*T-cam.y-VH*0.55))*0.02; ctx.globalAlpha=0.35+dl*0.65; ctx.drawImage(cl,x|0,y|0); ctx.globalAlpha=1; }
   // Parallax

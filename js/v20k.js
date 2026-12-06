@@ -1,0 +1,66 @@
+// Lifetime 2.0 – Teil K: Haustiere, Reittier (Einkaufswagen), Erfolge, Sonnenfinsternis
+// ---------- Haustiere ----------
+const PET20={kraehe20:{n:'Krähe Kralle',fly:1,d:'Eine zahme Krähe, die dir auf Schritt und Tritt folgt.'},gluehwurm20:{n:'Glühwürmchen-Glas',fly:1,light:1,d:'Ein leuchtender Begleiter – spendet Licht in Höhlen.'},
+  ferkel20:{n:'Ferkel Frida',mob:'schwein',d:'Ein Mini-Ferkel. Grunzt glücklich hinter dir her.'},kueken20:{n:'Küken Kalle',mob:'huhn',d:'Ein flauschiges Küken als Begleiter.'}};
+for(const k in PET20) I(k,{n:PET20[k].n,ic:'ore',col:'#fc8',st:1,pet20:k,d:PET20[k].d+' (Benutzen: rufen/wegschicken)'});
+RECIPES.push({o:'gluehwurm20',i:{glas:2,leuchtpilz:2},at:'werkbank'},{o:'kraehe20',i:{federn:6,beeren:5},at:'werkbank'});
+if(NPCS.kuhfrau&&NPCS.kuhfrau.barter){ NPCS.kuhfrau.barter.push([['ferkel20',1],[['karotte10',8],['apfel10',4]]],[['kueken20',1],[['weizen10',6]]]); }
+const _useHeld20k=useHeld; useHeld=function(dt,wx,wy,fresh){ const id=heldItem(); const d=ITEMS[id]; const P=G.player;
+  if(d&&d.pet20){ if(!fresh) return; if(P.pet20&&P.pet20.k===d.pet20){ P.pet20=null; msg(`${PET20[d.pet20].n} ruht sich aus.`,'#ffe0b2'); } else { P.pet20={k:d.pet20,x:P.x-20,y:P.y,vx:0,vy:0,dir:1,walk:0}; msg(`${PET20[d.pet20].n} begleitet dich!`,'#ffe0b2'); for(let i=0;i<12;i++) G.parts.push({x:P.x,y:P.y+10,vx:(Math.random()-0.5)*80,vy:-Math.random()*80,life:0.5,col:'#fff3c0',sz:1}); } sfx('pick'); P.attackT=0.2; return; }
+  if(d&&d.mount20){ if(!fresh) return; P.mount20=!P.mount20; msg(P.mount20?'Einkaufswagen bestiegen – Vollgas!':'Abgestiegen.','#ffe0b2'); sfx('clang'); return; }
+  return _useHeld20k(dt,wx,wy,fresh); };
+function petTick20(dt){ const P=G.player, p=P.pet20; if(!p||P.dead) return; const def=PET20[p.k]; const tx=P.x+P.w/2-P.dir*22, ty=def.fly?P.y-6+Math.sin(G.clock*3)*4:P.y+P.h;
+  if(Math.hypot(tx-p.x,ty-p.y)>16*T){ p.x=tx; p.y=ty; }
+  if(def.fly){ p.vx+=((tx-p.x)*4-p.vx)*dt*3; p.vy+=((ty-p.y)*4-p.vy)*dt*3; p.x+=p.vx*dt; p.y+=p.vy*dt; p.dir=p.vx>4?1:p.vx<-4?-1:p.dir; p.walk+=dt*14; if(def.light&&Math.random()<dt*4) G.parts.push({x:p.x,y:p.y,vx:(Math.random()-0.5)*10,vy:-10,life:0.6,col:'#e8ff80',sz:1,light:0.5}); }
+  else { const dx=tx-p.x; p.vx=Math.abs(dx)>10?Math.sign(dx)*Math.min(160,Math.abs(dx)*3):0; p.vy+=900*dt; let nx=p.x+p.vx*dt; const fx=Math.floor((nx+(p.vx>0?6:-6))/T), fy=Math.floor((p.y-2)/T);
+    if(TILES[tget(fx,fy)].s){ if(p.ground){ p.vy=-300; } nx=p.x; } p.x=nx; p.y+=p.vy*dt; const gy=Math.floor(p.y/T); if(p.vy>0&&TILES[tget(Math.floor(p.x/T),gy)].s){ p.y=gy*T; p.vy=0; p.ground=true; } else p.ground=false; if(p.vx) p.dir=p.vx>0?1:-1; p.walk+=Math.abs(p.vx)*dt*0.12; } }
+function drawPet20(ox,oy){ const P=G.player, p=P.pet20; if(!p||P.dead) return; const def=PET20[p.k]; const x=Math.round(p.x+ox), y=Math.round(p.y+oy);
+  if(def.mob){ try{ drawEnt({kind:'mob',t:def.mob,x:p.x-8,y:p.y-14,w:16,h:14,dir:p.dir,walk:p.walk,baby10:true,vx:p.vx,hp:1,maxhp:1},ox,oy); }catch(e){} return; }
+  ctx.save(); if(p.k==='kraehe20'){ const f=(p.walk|0)%2; ctx.fillStyle='#16141a'; ctx.fillRect(x-4,y-2,8,4); ctx.fillRect(x+p.dir*3,y-4,3,3); ctx.fillStyle='#e8b030'; ctx.fillRect(x+p.dir*6,y-3,2,1); ctx.fillStyle='#fff'; ctx.fillRect(x+p.dir*4,y-4,1,1); ctx.fillStyle='#2a2630'; if(f) ctx.fillRect(x-3,y-6,5,3); else ctx.fillRect(x-3,y+1,5,2); ctx.fillRect(x-p.dir*6,y-1,3,2); }
+  else { ctx.globalCompositeOperation='lighter'; const g=ctx.createRadialGradient(x,y,1,x,y,16); g.addColorStop(0,'rgba(230,255,120,0.9)'); g.addColorStop(1,'rgba(160,255,60,0)'); ctx.fillStyle=g; ctx.fillRect(x-16,y-16,32,32); ctx.globalCompositeOperation='source-over'; ctx.fillStyle='#f8ffc0'; ctx.fillRect(x-1,y-1,3,3); }
+  ctx.restore(); }
+const _computeLight20k=computeLight; computeLight=function(x0,y0,w,h){ _computeLight20k(x0,y0,w,h); const p=G.player&&G.player.pet20; if(p&&PET20[p.k].light){ const a=Math.floor(p.x/T)-x0, b=Math.floor(p.y/T)-y0; for(let j=-4;j<=4;j++)for(let i=-4;i<=4;i++){ const q=(b+j)*w+(a+i); if(a+i<0||b+j<0||a+i>=w||b+j>=h) continue; const v=0.85-Math.hypot(i,j)*0.16; if(LG[q]<v) LG[q]=v; } } };
+// ---------- Reittier: Einkaufswagen ----------
+I('einkaufswagen20',{n:'Einkaufswagen',ic:'ore',col:'#aab',st:1,mount20:1,d:'Reittier! Benutzen zum Auf-/Absteigen. Schneller und höher springen – Bremsen wird überbewertet.'});
+RECIPES.push({o:'einkaufswagen20',i:{eisen:8,schrott:6,motorteil:1},at:'werkbank'});
+function mountTick20(dt){ const P=G.player; if(!P.mount20||P.dead) return; if(P.onGround&&Math.abs(P.vx)>5){ const nx=P.x+P.vx*dt*0.75; const fx=Math.floor((P.vx>0?nx+P.w:nx)/T); let ok=true; for(let y=Math.floor(P.y/T);y<=Math.floor((P.y+P.h-1)/T);y++) if(TILES[tget(fx,y)].s) ok=false; if(ok) P.x=nx;
+    if(Math.random()<dt*20) G.parts.push({x:P.x+P.w/2-Math.sign(P.vx)*10,y:P.y+P.h-1,vx:-Math.sign(P.vx)*40,vy:-20,life:0.25,col:'#ffd080',sz:1}); }
+  if(P.wasGround20&&!P.onGround&&P.vy<-150) P.vy*=1.22; P.wasGround20=P.onGround; P.fallY=Math.min(P.fallY||P.y,P.y+T*4); }
+function drawMount20(ox,oy){ const P=G.player; if(!P.mount20||P.dead) return; const x=Math.round(P.x+P.w/2+ox), y=Math.round(P.y+P.h+oy); ctx.save(); ctx.strokeStyle='#d8dce8'; ctx.lineWidth=1.2; ctx.fillStyle='rgba(70,76,92,0.55)';
+  ctx.beginPath(); ctx.moveTo(x-12,y-14); ctx.lineTo(x+12,y-14); ctx.lineTo(x+10,y-5); ctx.lineTo(x-10,y-5); ctx.closePath(); ctx.fill(); ctx.stroke(); for(let i=-8;i<=8;i+=4){ ctx.beginPath(); ctx.moveTo(x+i,y-14); ctx.lineTo(x+i*0.85,y-5); ctx.stroke(); }
+  ctx.beginPath(); ctx.moveTo(x-P.dir*12,y-14); ctx.lineTo(x-P.dir*16,y-19); ctx.stroke(); ctx.fillStyle='#222'; const r=(G.clock*Math.abs(P.vx)*0.2)%6; for(const wx of [-8,8]){ ctx.beginPath(); ctx.arc(x+wx,y-2,2,0,7); ctx.fill(); ctx.fillStyle='#888'; ctx.fillRect(x+wx-1+(r>3?1:0),y-3,1,1); ctx.fillStyle='#222'; } ctx.restore(); }
+const _furnDraw20k=furnDraw; furnDraw=function(ox,oy){ _furnDraw20k(ox,oy); try{ drawPet20(ox,oy); }catch(e){} };
+const _drawFog20k=drawFog; drawFog=function(ox,oy){ try{ drawMount20(ox,oy); }catch(e){} return _drawFog20k.apply(this,arguments); };
+// ---------- Erfolge ----------
+const ACH20=[['erstblut','Erstes Blut','Besiege deinen ersten Gegner.',()=>G.stats&&G.stats.kills>=1],['schlaechter','Schlächter','100 Gegner besiegt.',()=>G.stats&&G.stats.kills>=100],
+ ['woche','Eine Woche überlebt','Erreiche Tag 7.',()=>G.day>=7],['monat','Veteran','Erreiche Tag 30.',()=>G.day>=30],
+ ['fleisch','Bergsteiger','Besiege den Fleischberg.',()=>G.flags.boss_fleischberg],['geier','Königsmord','Besiege die Geierkönigin.',()=>G.flags.boss_geierkoenigin],
+ ['toxic','Entgiftet','Besiege The Toxic Avendture.',()=>G.flags.boss_toxic||G.flags.toxicDown],['rex','Ausgestorben','Besiege Oberst Knochenhand auf Rex.',()=>G.flags.boss_rex||G.flags.rexDown],
+ ['kabel','Elektriker','Verlege dein erstes Signalkabel.',()=>G.flags.sigTip20],['tele','Beam mich hoch','Benutze einen Teleporter.',()=>G.flags.tp20],['bumm','Sprengmeister','Zünde Sprengstoff per Signal.',()=>G.flags.tnt20],
+ ['stein','Steinzeit','Baue einen Bruchstein-Generator.',()=>G.flags.cg20],['wolke','Himmelsstürmer','Repariere den Generator im Wolkenlabor.',()=>G.flags.sky20win],
+ ['berta','Muuuh!','Lerne Berta Muhlinger kennen.',()=>G.ents&&G.ents.some(e=>e.t==='kuhfrau'&&e.met)],['tief','Maulwurf','Grabe 150 Felder unter die Oberfläche.',()=>{ const P=G.player; return P&&G.w&&!G.w.feat.sky20&&P.y/T>G.w.sky[Math.floor(P.x/T)]+150; }],
+ ['regen','Singin’ in the Rain','Steh im Regen.',()=>WEA20.r>0.5],['finster','Schwarze Sonne','Überlebe eine Sonnenfinsternis.',()=>G.flags.eclipseDone20],['wagen','Schnäppchenjäger','Fahre im Einkaufswagen.',()=>G.player&&G.player.mount20],
+ ['haustier','Bester Freund','Lass dich von einem Haustier begleiten.',()=>G.player&&G.player.pet20],['saege','Brumm brumm','Halte eine Kettensäge.',()=>G.player&&heldItem()==='kettensaege']];
+const ACHS20={got:{},t:0,q:[]}; try{ ACHS20.got=JSON.parse(localStorage.getItem('lifetime_ach20')||'{}'); }catch(e){}
+function achTick20(dt){ ACHS20.t-=dt; if(ACHS20.t>0) return; ACHS20.t=1; for(const [k,n,d,f] of ACH20){ if(ACHS20.got[k]) continue; let ok=false; try{ ok=!!f(); }catch(e){} if(ok){ ACHS20.got[k]=Date.now(); try{ localStorage.setItem('lifetime_ach20',JSON.stringify(ACHS20.got)); }catch(e){} ACHS20.q.push([n,d]); } }
+  if(ACHS20.q.length&&!ACHS20.show){ const [n,d]=ACHS20.q.shift(); toastAch20(n,d); } }
+function toastAch20(n,d){ let el=document.getElementById('ach20'); if(!el){ el=document.createElement('div'); el.id='ach20'; (document.getElementById('game')||document.body).appendChild(el); const st=document.createElement('style'); st.textContent='#ach20{position:absolute;left:50%;top:46px;transform:translate(-50%,-20px);opacity:0;transition:all .35s;z-index:25;pointer-events:none;display:flex;gap:7px;align-items:center;background:linear-gradient(rgba(40,30,12,.94),rgba(20,14,6,.94));border:1px solid #c8a040;border-radius:4px;padding:4px 10px 4px 6px;box-shadow:0 2px 10px rgba(0,0,0,.6)}#ach20.on{opacity:1;transform:translate(-50%,0)}#ach20 .i{font-size:16px}#ach20 b{display:block;font:bold 10px sans-serif;color:#ffd54f}#ach20 small{font:9px sans-serif;color:#e8dcc0}'; document.head.appendChild(st); }
+  el.innerHTML=`<span class="i">🏆</span><div><b>Erfolg: ${n}</b><small>${d}</small></div>`; el.classList.add('on'); ACHS20.show=1; sfx('level'); setTimeout(()=>{ el.classList.remove('on'); setTimeout(()=>{ ACHS20.show=0; },400); },3200); }
+// ---------- Sonnenfinsternis ----------
+const _dayLight20k=dayLight; dayLight=function(){ const v=_dayLight20k(); if(G.eclipse20){ const h=hour(); if(h>=7&&h<19) return Math.min(v,0.32+0.06*Math.sin(G.clock*0.5)); } return v; };
+function eclipseTick20(dt){ const h=hour(); if(!G.eclipse20){ if(h>=7.5&&h<8&&G.flags.eclChk20!==G.day){ G.flags.eclChk20=G.day; if(G.day>=4&&!G.bloodmoon&&Math.random()<0.1){ G.eclipse20=true; if(typeof banner20==='function') banner20('Sonnenfinsternis!','Die Sonne erlischt – etwas Großes ist unterwegs.','#ffab40'); else msg('Sonnenfinsternis!','#ffab40'); sfx('roar'); } } return; }
+  if(h>=19||h<7){ G.eclipse20=false; G.flags.eclipseDone20=1; msg('Die Sonnenfinsternis ist vorüber.','#ffe082'); return; }
+  G.ecl20t=(G.ecl20t||6)-dt; const P=G.player; if(G.ecl20t>0||P.dead) return; G.ecl20t=7+Math.random()*5; const pool=['kreischerin','rammbock','mantelmann','saegesepp','kettenkalle','brocken'].filter(k=>MOBS[k]);
+  if(G.ents.filter(e=>!e.dead&&e.ecl20).length>=6) return; const sx=Math.floor(P.x/T)+(Math.random()<0.5?-1:1)*(22+(Math.random()*10|0)); const sy=surfaceY(sx)-1; if(sy>=G.w.H-5) return; try{ const e=makeMob(pool[Math.random()*pool.length|0],sx,sy,{spawned:true}); e.ecl20=1; G.ents.push(e); }catch(err){} }
+const _sunMoon20k=typeof sunMoon20==='function'?sunMoon20:null; if(_sunMoon20k){ sunMoon20=function(sx,sy,mx,my){ if(!G.eclipse20) return _sunMoon20k(sx,sy,mx,my); ctx.save(); ctx.globalCompositeOperation='lighter'; const g=ctx.createRadialGradient(sx,sy,8,sx,sy,60); g.addColorStop(0,'rgba(255,200,120,0.85)'); g.addColorStop(0.3,'rgba(255,140,60,0.25)'); g.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=g; ctx.fillRect(sx-60,sy-60,120,120); ctx.globalCompositeOperation='source-over'; ctx.fillStyle='#0a0606'; ctx.beginPath(); ctx.arc(sx,sy,10,0,7); ctx.fill(); ctx.restore(); }; }
+// Erfolgs-Flags aus bestehenden Systemen
+if(typeof tp20==='function'){ const _tp=tp20; tp20=function(e,B){ if(e===G.player) G.flags.tp20=1; return _tp.apply(this,arguments); }; }
+if(typeof ign20==='function'){ const _ig=ign20; ign20=function(){ G.flags.tnt20=1; return _ig.apply(this,arguments); }; }
+if(typeof steam20==='function'){ const _st=steam20; steam20=function(){ G.flags.cg20=1; return _st.apply(this,arguments); }; }
+const _update20k=update; update=function(dt){ _update20k(dt); if(G.state!=='play'||!G.w) return; try{ petTick20(dt); mountTick20(dt); achTick20(dt); eclipseTick20(dt); }catch(e){ console.error(e); } };
+(function wait(){ if(!GFX.icons||!GFX.icons.hand){ setTimeout(wait,300); return; } const mk=(k,f)=>{ const [c,g]=cv9(16,16); f((col,x,y,w,h)=>R9(g,col,x,y,w,h)); const o=outline9(c,'#120e0a'); GFX.icons[k]=o; GFX.iconURL[k]=o.toDataURL(); };
+  mk('kraehe20',R=>{ R('#16141a',4,6,8,5); R('#16141a',10,4,4,4); R('#e8b030',14,5,2,1); R('#fff',12,5,1,1); R('#2a2630',3,3,6,3); R('#16141a',1,8,3,2); R('#3a3a40',6,11,1,3); R('#3a3a40',9,11,1,3); });
+  mk('gluehwurm20',R=>{ R('#9ab',5,1,6,2); R('#cde',4,3,8,11); R('#e8f4ff',5,4,2,8); R('#d8ff60',7,7,3,3); R('#ffffc0',8,8,1,1); R('#c8ff40',5,11,2,2); R('#9ab',4,14,8,1); });
+  mk('ferkel20',R=>{ R('#f0a0a8',3,6,10,6); R('#f8c0c8',4,6,6,2); R('#e07888',12,7,3,3); R('#a04050',13,8,1,1); R('#222',10,7,1,1); R('#f0a0a8',11,4,2,2); R('#d08090',4,12,2,3); R('#d08090',10,12,2,3); R('#e07888',1,7,2,1); });
+  mk('kueken20',R=>{ R('#ffe040',4,6,8,7); R('#fff080',5,6,4,3); R('#ffe040',9,3,5,5); R('#222',12,4,1,1); R('#f08020',14,5,2,1); R('#f0a020',6,13,1,2); R('#f0a020',9,13,1,2); R('#e8c020',3,8,3,3); });
+  mk('einkaufswagen20',R=>{ R('#b8bcc8',2,4,12,1); R('#b8bcc8',3,5,1,6); R('#b8bcc8',12,5,1,6); R('#b8bcc8',3,10,10,1); for(let x=5;x<12;x+=2) R('#8a8e9a',x,5,1,5); R('#b8bcc8',0,2,3,1); R('#222',4,12,3,3); R('#222',10,12,3,3); R('#e04040',13,3,2,2); }); })();

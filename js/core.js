@@ -76,9 +76,9 @@ function drawBackground(){
   const h=hour(); const cam=G.cam;
   // Sonne/Mond
   const ang=((h-6)/24)*Math.PI*2; const sx=G.VW/2-Math.cos(ang)*G.VW*0.45, sy=G.VH*0.75-Math.sin(ang)*G.VH*0.65;
-  if(sy<G.VH) { ctx.fillStyle='#fff6b0'; ctx.fillRect(sx-8,sy-8,16,16); }
+  if(typeof sunMoon20!=='function'&&sy<G.VH) { ctx.fillStyle='#fff6b0'; ctx.fillRect(sx-8,sy-8,16,16); }
   const mx=G.VW/2+Math.cos(ang)*G.VW*0.45, my=G.VH*0.75+Math.sin(ang)*G.VH*0.65;
-  if(my<G.VH){ ctx.fillStyle=G.bloodmoon?'#d01010':'#e8e8f0'; ctx.fillRect(mx-7,my-7,14,14); ctx.fillStyle=G.bloodmoon?'#901010':'#c8c8d8'; ctx.fillRect(mx-3,my-2,3,3); }
+  if(typeof sunMoon20==='function') sunMoon20(sx,sy,mx,my); else if(my<G.VH){ ctx.fillStyle=G.bloodmoon?'#d01010':'#e8e8f0'; ctx.fillRect(mx-7,my-7,14,14); }
   if(isNight()&&!G.bloodmoon){ ctx.fillStyle='#fff'; for(let i=0;i<40;i++){ const x=((i*137.5+(-cam.x*0.02))%G.VW+G.VW)%G.VW, y=(i*71)%(G.VH*0.6); ctx.fillRect(x,y,1,1);} }
   // Parallax-Hügel und Silhouetten
   const groundY=(84*T-cam.y)*0.6+G.VH*0.35;
