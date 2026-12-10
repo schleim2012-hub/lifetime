@@ -1,0 +1,5 @@
+module.exports=async()=>{ await startGame(); await p.waitForTimeout(3000);
+ const r=await ev(async()=>{ const wait=ms=>new Promise(r=>setTimeout(r,ms)); const P=G.player; const n=makeNPC('kuhfrau',P.x+30,P.y); n.met=true; G.ents.push(n); addItem('kronkorken',500); UI.talk(n); UI.npcAct('trade'); const o=[];
+  for(let i=0;i<12;i++){ o.push(i+': '+[...$('pbody').querySelectorAll('[data-shop23],[data-buy],[data-n]')].map(b=>(b.dataset.shop23||b.dataset.buy||b.dataset.n)).join(',')); if(document.querySelector('#pbody .shop23')) break; UI.npcAct('__next'); await wait(120); }
+  const b0=document.querySelector('[data-buy="0"]'); o.push('b0 '+!!b0+' trade='+UI.npcTrade); if(b0) b0.click(); await wait(80); o.push('after: trade='+UI.npcTrade+' npc='+!!UI.npc+' tab='+UI.tab+' say='+UI.say+' btns='+[...$('pbody').querySelectorAll('[data-shop23],[data-buy],[data-n]')].map(b=>(b.dataset.shop23||b.dataset.buy||b.dataset.n)).join(',')); o.push(($('pbody').innerText||'').replace(/\s+/g,' ').slice(0,500)); o.push('trade:'+JSON.stringify(NPCS.kuhfrau.trade)+' trader:'+NPCS.kuhfrau.trader+' buy:'+NPCS.kuhfrau.buy); return o; });
+ for(const x of r) console.log('K',x); };
