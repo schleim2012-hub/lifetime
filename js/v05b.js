@@ -138,7 +138,7 @@ drawBackground=function(){ _drawBackground5(); if(!G.w||!G.w.feat||!G.w.feat.bio
     const tint=(1-dl)*0.72; if(tint>0.01){ ctx.fillStyle=G.bloodmoon?`rgba(40,0,0,${tint})`:`rgba(6,10,30,${tint})`; ctx.fillRect(0,0,VW,VH); }
     // Biome-Farbstich
     const T5={wueste:'rgba(255,190,90,0.10)',schnee:'rgba(200,225,255,0.12)',verbrannt:'rgba(60,20,10,0.18)',oedland:'rgba(200,90,40,0.10)'}; for(const b in ws){ if(T5[b]){ ctx.globalAlpha=ws[b]; ctx.fillStyle=T5[b]; ctx.fillRect(0,0,VW,VH); ctx.globalAlpha=1; } }
-    if(typeof deco23==='function') deco23(tint); else drawDeco5(); }catch(e){ console.error(e); } };
+    if(typeof deco23==='function') deco23(tint); else drawDeco5(); if(typeof atmosBg24==='function') atmosBg24(); }catch(e){ console.error(e); } };
 // Biome-Atmosphäre (Partikel + Tönung) – vor dem Licht
 const _drawFog5=drawFog;
 drawFog=function(ox,oy){ _drawFog5(ox,oy); if(!G.w||!G.w.feat.biomes) return; const ws=biomeWeights5(); const VW=G.VW, VH=G.VH;
