@@ -2,7 +2,7 @@
 // Technik nach TerraLegion (MIT, © 2016 Jon R) und merraria (MIT): Licht breitet sich pro Block aus und verliert
 // je Medium einen festen Betrag; Himmelslicht fällt von oben bis zum ersten festen Block. Eigene Umsetzung.
 'use strict';
-const L23={air:0.068,solid:0.135,water:0.1,sun:null,sunW:0,M:14,buf:null,dec:null};
+const L23={air:0.068,solid:0.135,water:0.1,amb:0,ambD:14,sun:null,sunW:0,M:14,buf:null,dec:null};
 // erste lichtundurchlässige Zeile je Spalte (Cache, bei Blockänderung neu)
 function sunTop23(x){ const W=G.w.W; if(!L23.sun||L23.sunW!==W||L23.sunWorld!==G.w){ L23.sun=new Int32Array(W).fill(-1); L23.sunW=W; L23.sunWorld=G.w; }
   if(x<0||x>=W) return 0; let v=L23.sun[x]; if(v>=0) return v; const H=G.w.H; let y=0; for(;y<H;y++){ const t=tget(x,y); const d=TILES[t]; if(t&&d&&d.s&&!d.glass&&!d.leaf&&!d.plat) break; if(t===5) break; } L23.sun[x]=y; return y; }
@@ -19,7 +19,7 @@ computeLight=function(x0,y0,w,h){
   for(let i=0;i<W2;i++){ const x=X0+i; const st=(x>=0&&x<Wd)?sunTop23(x):0;
     for(let j=0;j<H2;j++){ const y=Y0+j, k=j*W2+i; if(x<0||x>=Wd||y<0||y>=Hd){ B[k]=0; D[k]=L23.solid; continue; }
       const t=tget(x,y); D[k]=t===5?L23.water:(opaque23(t)?L23.solid:L23.air);
-      let l=0; if(y<st){ l=bget(x,y)?dl*0.9:dl; } else if(y===st&&t===5){ l=dl*0.9; }
+      let l=0; if(y<st){ l=bget(x,y)?dl*0.9:dl; } else if(y===st&&t===5){ l=dl*0.9; } else if(L23.amb>0&&y<st+L23.ambD){ l=dl*L23.amb*(1-(y-st)/L23.ambD); }
       const d=TILES[t]; if(d&&d.light) l=Math.max(l,d.light); B[k]=l; } }
   // Lichtquellen aus Figuren/Effekten (wie bisher, jetzt mit echter Ausbreitung)
   const S=(px,py,l)=>{ const a=Math.floor(px/T)-X0, b=Math.floor(py/T)-Y0; if(a>=0&&b>=0&&a<W2&&b<H2){ const k=b*W2+a; if(B[k]<l) B[k]=l; } };

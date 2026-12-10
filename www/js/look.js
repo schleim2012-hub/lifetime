@@ -171,7 +171,7 @@ drawLight=function(v){
   const id=lightCtx.createImageData(w,h); const D=id.data; const bm=G.bloodmoon;
   for(let i=0;i<w*h;i++){ const l=Math.min(1,LG[i]); const a=Math.round(Math.pow(1-l,1.35)*255); D[i*4]=bm?30:0; D[i*4+1]=0; D[i*4+2]=bm?0:6; D[i*4+3]=a; }
   lightCtx.putImageData(id,0,0);
-  ctx.save(); ctx.imageSmoothingEnabled=true; ctx.drawImage(lightCv,v.x0*T+v.ox-T/2,v.y0*T+v.oy-T/2,w*T,h*T);
+  ctx.save(); ctx.imageSmoothingEnabled=true; ctx.drawImage(typeof softLight24==='function'?softLight24(lightCv):lightCv,v.x0*T+v.ox-T/2,v.y0*T+v.oy-T/2,w*T,h*T);
   ctx.globalCompositeOperation='lighter';
   for(let y=v.y0;y<=v.y1;y++)for(let x=v.x0;x<=v.x1;x++){ const t=tget(x,y); const d=TILES[t]; if(!d||!d.light) continue; const k=d.lcol==='blue'?'blue':'warm'; const r=(t===55?44:t===21?52:70)*(0.92+Math.sin(G.clock*7+x*3)*0.05);
     ctx.globalAlpha=t===55?0.55:0.5; ctx.drawImage(LOOK.glow[k],x*T+v.ox+8-r,y*T+v.oy+8-r,r*2,r*2); }
